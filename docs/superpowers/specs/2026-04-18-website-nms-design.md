@@ -28,38 +28,111 @@ Company profile website for **CV Netizen Media Solusindo**, an IT consulting fir
 
 ## Design System
 
+> **Source of Truth:** `design-system/cv-netizen-media-solusindo/MASTER.md`
+> **Per-page overrides:** `design-system/cv-netizen-media-solusindo/pages/[page].md`
+
+### Color Palette
+
 | Token | Value | Purpose |
-|-------|-------|---------|
-| `--color-primary` | `#0F172A` | Navy — professional authority |
+|-------|-------|---------||
+| `--color-primary` | `#1E3A8A` | Navy — professional authority |
 | `--color-on-primary` | `#FFFFFF` | Text on primary |
-| `--color-secondary` | `#334155` | Slate — supporting text |
-| `--color-accent` | `#0369A1` | Blue — CTA buttons, links |
+| `--color-secondary` | `#1E40AF` | Blue — supporting elements |
+| `--color-accent` | `#B45309` | Gold/amber — CTA buttons, trust accents |
 | `--color-background` | `#F8FAFC` | Cool white — clean background |
-| `--color-foreground` | `#020617` | Near-black — body text |
-| `--color-muted` | `#E8ECF1` | Subtle backgrounds |
-| `--color-border` | `#E2E8F0` | Card/section borders |
+| `--color-foreground` | `#0F172A` | Near-black — body text |
+| `--color-muted` | `#E9EEF5` | Subtle backgrounds |
+| `--color-border` | `#CBD5E1` | Card/section borders |
 | `--color-destructive` | `#DC2626` | Error states |
+| `--color-ring` | `#1E3A8A` | Focus ring color |
+
+**Color Notes:** Authority navy + trust gold. Navy conveys professionalism, gold CTA conveys premium trust.
 
 ### Style: Trust & Authority
 
 - Clean, credential-focused design
 - Certificates/badges displayed, expert credentials, case studies with metrics
+- Security badges, industry recognition, before/after comparisons
 - Performance: Excellent | Accessibility: WCAG AAA target
-- Avoid: Playful design, hidden credentials, AI purple/pink gradients
+- **Avoid:** Playful design, hidden credentials, AI purple/pink gradients, emojis as icons
 
 ### Typography
 
-- **Heading:** Poppins (400–700)
-- **Body:** Open Sans (300–700)
+- **Heading:** Poppins (400–700) — modern, professional
+- **Body:** Open Sans (300–700) — clean, approachable
 - **Scale:** 14 / 16 / 18 / 24 / 32 / 48px
 - **Line height:** 1.5–1.75 for body
+- **Weight hierarchy:** Bold headings (600–700), Regular body (400), Medium labels (500)
+- **Google Fonts:** `@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap')`
 
-### Effects
+### Spacing System (8dp base)
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--space-xs` | 4px / 0.25rem | Tight gaps |
+| `--space-sm` | 8px / 0.5rem | Icon gaps, inline spacing |
+| `--space-md` | 16px / 1rem | Standard padding |
+| `--space-lg` | 24px / 1.5rem | Section padding |
+| `--space-xl` | 32px / 2rem | Large gaps |
+| `--space-2xl` | 48px / 3rem | Section margins |
+| `--space-3xl` | 64px / 4rem | Hero padding |
+
+### Shadow Depths
+
+| Level | Value | Usage |
+|-------|-------|-------|
+| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Subtle lift |
+| `--shadow-md` | `0 4px 6px rgba(0,0,0,0.1)` | Cards, buttons |
+| `--shadow-lg` | `0 10px 15px rgba(0,0,0,0.1)` | Modals, dropdowns |
+| `--shadow-xl` | `0 20px 25px rgba(0,0,0,0.15)` | Hero images, featured cards |
+
+### Component Specs
+
+**Primary Button (CTA):**
+- Background: `#B45309` (gold/amber), text: white
+- Padding: 12px 24px, border-radius: 8px, font-weight: 600
+- Hover: opacity 0.9, translateY(-1px), transition 200ms ease
+- Loading state: disabled + spinner, prevent double-click
+
+**Secondary Button:**
+- Background: transparent, border: 2px solid `#1E3A8A`
+- Same padding/radius/transition as primary
+
+**Cards:**
+- Background: `#F8FAFC`, border-radius: 12px, padding: 24px
+- Shadow: `--shadow-md`, hover: `--shadow-lg` + translateY(-2px)
+- Use shadcn/ui compound pattern: `<Card><CardHeader><CardTitle>`
+
+**Inputs:**
+- Padding: 12px 16px, border: 1px solid `#E2E8F0`, radius: 8px
+- Focus: border-color `#1E3A8A` + 3px focus ring
+- Min height: 48px (touch-friendly)
+
+### Effects & Animation
 
 - Badge hover effects, metric pulse animations
-- Smooth stat reveal (counter animation)
+- Smooth stat reveal (counter animation on scroll)
 - Page transitions via Framer Motion
-- Duration: 150–300ms, ease-out for enter, ease-in for exit
+- Duration: 150–300ms micro-interactions, ≤400ms complex transitions
+- Easing: ease-out for enter, ease-in for exit
+- Exit animations 60–70% of enter duration
+- **Must respect** `prefers-reduced-motion`
+- Stagger list items by 30–50ms per item
+- No blocking animations — UI stays interactive
+
+### shadcn/ui Guidelines
+
+- Use CSS variables for colors in `:root` and `.dark` (never hardcode hex in components)
+- Use `bg-primary text-primary-foreground` pattern (not `bg-blue-500`)
+- Prefer compound components (`Card + CardHeader + CardContent`)
+- Support dark mode via `.dark` class styles
+
+### Next.js Specific Guidelines
+
+- Use App Router (`app/` directory, not `pages/`)
+- Server Components by default — only add `'use client'` when needed (interactivity)
+- Use `next/image` for all images (never raw `<img>` tags)
+- `font-display: swap` via `next/font` to avoid FOIT
 
 ## Sitemap
 
@@ -206,12 +279,18 @@ Company profile website for **CV Netizen Media Solusindo**, an IT consulting fir
 ## Accessibility
 
 - WCAG AA minimum, AAA target
-- Color contrast 4.5:1 for text
-- Focus states on all interactive elements
-- Alt text on all images
-- Keyboard navigable
+- Color contrast 4.5:1 for normal text, 3:1 for large text
+- Focus states (2–4px ring) on all interactive elements
+- Alt text on all meaningful images
+- Keyboard navigable — tab order matches visual order
 - `prefers-reduced-motion` respected
-- Semantic HTML (proper heading hierarchy, landmarks)
+- Semantic HTML (proper h1→h6 hierarchy, no level skip, landmarks)
+- Skip-to-main-content link for keyboard users
+- `aria-label` on icon-only buttons
+- Form fields with visible labels (not placeholder-only)
+- Error messages use `aria-live` region for screen readers
+- Touch targets ≥ 44×44px
+- Sticky nav must not obscure content (compensate with padding-top)
 
 ## Future Phases
 
@@ -221,18 +300,58 @@ Company profile website for **CV Netizen Media Solusindo**, an IT consulting fir
 | Phase 2 | Client portal (login, project progress), ticketing system | Future |
 | Phase 3 | Invoice/quotation generation, multi-language (ID + EN) | Future |
 
+## Anti-Patterns (Do NOT Use)
+
+- Emojis as icons — use SVG icons (Lucide)
+- Missing `cursor-pointer` on clickable elements
+- Layout-shifting hover transforms that move surrounding content
+- Low contrast text (< 4.5:1 ratio)
+- Instant state changes — always use transitions (150–300ms)
+- Invisible focus states
+- Raw `<img>` tags — use `next/image`
+- `'use client'` on static/server-renderable content
+- Hardcoded hex values in components — use CSS variables
+- Placeholder-only form labels
+- Continuous decorative animations (only for loading indicators)
+- Nested scroll regions that interfere with main scroll
+
 ## Pre-Delivery Checklist
 
+### Visual Quality
 - [ ] No emojis as icons (use SVG: Lucide)
-- [ ] cursor-pointer on all clickable elements
+- [ ] All icons from consistent Lucide icon set
+- [ ] `cursor-pointer` on all clickable elements
 - [ ] Hover states with smooth transitions (150-300ms)
-- [ ] Light mode: text contrast 4.5:1 minimum
-- [ ] Focus states visible for keyboard nav
-- [ ] prefers-reduced-motion respected
+- [ ] Pressed-state visuals don't shift layout
+- [ ] Semantic color tokens used (no ad-hoc hardcoded colors)
+
+### Accessibility
+- [ ] Text contrast 4.5:1 minimum (light and dark mode)
+- [ ] Focus states visible for keyboard navigation
+- [ ] Skip-to-main-content link present
+- [ ] `aria-label` on icon-only buttons
+- [ ] Heading hierarchy sequential (h1→h6)
+- [ ] Form fields have visible labels + error messages near field
+- [ ] Touch targets ≥ 44×44px
+
+### Performance
+- [ ] All images via `next/image` (WebP/AVIF, lazy loading)
+- [ ] Server Components by default (`'use client'` only when needed)
+- [ ] `font-display: swap` via `next/font`
+- [ ] Core Web Vitals: LCP < 2.5s, FID < 100ms, CLS < 0.1
+- [ ] Loading states: skeleton/spinner for operations > 300ms
+- [ ] Form buttons disabled during async + show spinner
+
+### Responsive
 - [ ] Responsive: 375px, 768px, 1024px, 1440px
-- [ ] All images optimized (WebP/AVIF)
-- [ ] Structured data validated
-- [ ] Core Web Vitals all green
-- [ ] Form validation working (frontend + backend)
-- [ ] WhatsApp button functional
+- [ ] No horizontal scroll on mobile
+- [ ] Sticky nav compensated with padding-top
+- [ ] `prefers-reduced-motion` respected
+
+### Functionality
+- [ ] Form validation working (frontend Zod + backend)
+- [ ] WhatsApp floating button functional
 - [ ] CMS admin panel accessible and configured
+- [ ] Structured data (JSON-LD) validated
+- [ ] Sitemap.xml and robots.txt generated
+- [ ] Analytics (GA4) integrated
