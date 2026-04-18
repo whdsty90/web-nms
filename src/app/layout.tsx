@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import { poppins, openSans } from '@/lib/fonts'
+import { Navbar } from '@/components/layout/Navbar'
+import { Footer } from '@/components/layout/Footer'
+import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
+import { SkipToContent } from '@/components/layout/SkipToContent'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -21,7 +25,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" className={`${poppins.variable} ${openSans.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <SkipToContent />
+        <Navbar />
+        <main id="main-content" className="min-h-screen pt-20">
+          {children}
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </body>
     </html>
   )
 }
