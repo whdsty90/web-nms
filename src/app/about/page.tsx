@@ -60,7 +60,7 @@ export default function AboutPage() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-20 lg:py-28 bg-muted/30">
+      <section className="py-20 lg:py-28 bg-card/50 border-y border-white/5">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
             <div>
@@ -102,11 +102,11 @@ export default function AboutPage() {
             eyebrow="Nilai Kami"
             title="Prinsip yang Mendasari Kerja Kami"
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 max-w-5xl mx-auto">
             {values.map((value) => (
-              <div key={value.title} className="text-center">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-4">
-                  <value.icon className="h-7 w-7 text-primary" />
+              <div key={value.title} className="text-center p-6 lg:p-8 rounded-2xl bg-card border border-border">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/5 mb-4">
+                  <value.icon className="h-7 w-7 text-cyan-400" />
                 </div>
                 <h4 className="font-heading font-semibold text-foreground mb-2">{value.title}</h4>
                 <p className="text-sm text-muted-foreground">{value.description}</p>
@@ -117,7 +117,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-20 lg:py-28 bg-muted/30">
+      <section className="py-20 lg:py-28 bg-card/50 border-y border-white/5">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionHeading
             eyebrow="Tim Kami"
@@ -127,8 +127,8 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {team.map((member) => (
               <div key={member.name} className="text-center">
-                <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto mb-4 flex items-center justify-center">
-                  <span className="font-heading text-2xl font-bold text-primary">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-white/10 mx-auto mb-4 flex items-center justify-center">
+                  <span className="font-heading text-2xl font-bold text-gradient">
                     {member.name.charAt(0)}
                   </span>
                 </div>

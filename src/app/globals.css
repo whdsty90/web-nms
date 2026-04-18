@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 224 40% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 40% 14%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 40% 14%;
-    --primary: 224 65% 33%;
+    --background: 222 47% 4%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 210 100% 52%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 224 55% 40%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 32 75% 45%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --accent: 38 92% 50%;
     --accent-foreground: 0 0% 100%;
-    --muted: 220 14% 92%;
-    --muted-foreground: 220 10% 46%;
-    --destructive: 0 72% 51%;
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 20% 55%;
+    --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 80%;
-    --input: 220 13% 85%;
-    --ring: 224 65% 33%;
-    --radius: 0.5rem;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 210 100% 52%;
+    --radius: 0.75rem;
   }
 
   * {
@@ -35,5 +35,14 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-poppins), 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400;
+  }
+  .card-glow {
+    box-shadow: 0 0 40px -12px rgba(56, 189, 248, 0.15);
   }
 }

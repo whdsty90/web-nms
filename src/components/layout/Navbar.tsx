@@ -22,31 +22,37 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
       <nav className="container mx-auto flex items-center justify-between h-20 px-4 lg:px-8">
-        <Link href="/" className="font-heading text-xl font-bold text-primary">
-          NMS
+        <Link href="/" className="flex items-center gap-2 cursor-pointer">
+          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+            <span className="text-white font-bold text-sm">N</span>
+          </div>
+          <span className="font-heading text-lg font-bold text-foreground">NMS</span>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                'text-sm font-medium transition-colors duration-200 cursor-pointer',
+                'px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer',
                 pathname === item.href
-                  ? 'text-primary'
-                  : 'text-muted-foreground hover:text-primary'
+                  ? 'text-foreground bg-white/10'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
               )}
             >
               {item.label}
             </Link>
           ))}
+        </div>
+
+        <div className="hidden md:block">
           <Button
             asChild
-            className="bg-accent hover:bg-accent/90 text-accent-foreground cursor-pointer"
+            className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground px-6 cursor-pointer"
           >
             <Link href="/contact">Konsultasi Gratis</Link>
           </Button>
@@ -59,26 +65,26 @@ export function Navbar() {
               variant="ghost"
               size="icon"
               aria-label="Open menu"
-              className="cursor-pointer"
+              className="cursor-pointer text-foreground"
             >
               <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[300px]">
-            <SheetTitle className="font-heading text-lg font-bold text-primary">
+          <SheetContent side="right" className="w-[300px] bg-card border-border">
+            <SheetTitle className="font-heading text-lg font-bold text-foreground">
               Menu
             </SheetTitle>
-            <div className="flex flex-col gap-4 mt-8">
+            <div className="flex flex-col gap-2 mt-8">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    'text-lg font-medium transition-colors duration-200 cursor-pointer',
+                    'px-4 py-3 text-lg font-medium rounded-xl transition-all duration-200 cursor-pointer',
                     pathname === item.href
-                      ? 'text-primary'
-                      : 'text-foreground hover:text-primary'
+                      ? 'text-foreground bg-white/10'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
                   )}
                 >
                   {item.label}
@@ -86,7 +92,7 @@ export function Navbar() {
               ))}
               <Button
                 asChild
-                className="bg-accent hover:bg-accent/90 text-accent-foreground mt-4 cursor-pointer"
+                className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground mt-4 cursor-pointer"
               >
                 <Link href="/contact" onClick={() => setOpen(false)}>
                   Konsultasi Gratis

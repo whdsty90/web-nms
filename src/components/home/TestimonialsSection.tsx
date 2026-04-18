@@ -49,7 +49,7 @@ export function TestimonialsSection() {
   const next = () => setCurrent((c) => (c + 1) % testimonials.length)
 
   return (
-    <section className="py-20 lg:py-28 bg-muted/30">
+    <section className="py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeading
           eyebrow="Testimoni"
@@ -57,7 +57,7 @@ export function TestimonialsSection() {
           subtitle="Kepuasan client adalah prioritas utama kami."
         />
         <div
-          className="relative max-w-2xl mx-auto"
+          className="relative max-w-2xl mx-auto p-8 lg:p-12 rounded-2xl bg-card border border-border"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -72,7 +72,7 @@ export function TestimonialsSection() {
             >
               <div className="flex justify-center gap-1 mb-6">
                 {Array.from({ length: testimonials[current].rating }).map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-accent text-accent" />
+                  <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                 ))}
               </div>
               <blockquote className="text-lg md:text-xl text-foreground leading-relaxed italic">

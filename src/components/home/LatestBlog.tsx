@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, Calendar } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
@@ -52,7 +51,7 @@ export function LatestBlog() {
           title="Artikel & Insight Terbaru"
           subtitle="Tips, panduan, dan berita terkini seputar dunia IT."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
           {blogPosts.map((post, i) => (
             <motion.div
               key={post.slug}
@@ -62,33 +61,29 @@ export function LatestBlog() {
               viewport={{ once: true }}
             >
               <Link href={`/blog/${post.slug}`} className="block group cursor-pointer">
-                <Card className="h-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                  <CardHeader>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge variant="secondary" className="text-xs">
-                        {post.category}
-                      </Badge>
-                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Calendar className="h-3 w-3" />
-                        {formatDate(post.date)}
-                      </span>
-                    </div>
-                    <CardTitle className="font-heading text-lg group-hover:text-primary transition-colors duration-200 line-clamp-2">
-                      {post.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="line-clamp-3">
-                      {post.excerpt}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                <div className="h-full rounded-2xl p-6 lg:p-8 bg-card border border-border hover:border-white/10 transition-all duration-300 hover:-translate-y-1">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Badge variant="secondary" className="text-xs bg-white/10 border-0">
+                      {post.category}
+                    </Badge>
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Calendar className="h-3 w-3" />
+                      {formatDate(post.date)}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-lg font-semibold text-foreground mb-3 group-hover:text-gradient transition-all duration-200 line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                </div>
               </Link>
             </motion.div>
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Button asChild variant="outline" className="cursor-pointer">
+          <Button asChild variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-6 cursor-pointer">
             <Link href="/blog">
               Lihat Semua Artikel
               <ArrowRight className="ml-2 h-4 w-4" />

@@ -24,11 +24,11 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="text-accent font-semibold text-sm uppercase tracking-wider mb-2">
+        <span className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
           {eyebrow}
-        </p>
+        </span>
       )}
-      <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+      <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
         {title}
       </h2>
       {subtitle && (

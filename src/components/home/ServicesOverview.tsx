@@ -45,6 +45,11 @@ const services = [
   },
 ]
 
+const iconColors = [
+  'text-cyan-400', 'text-emerald-400', 'text-rose-400',
+  'text-violet-400', 'text-blue-400', 'text-amber-400',
+]
+
 export function ServicesOverview() {
   return (
     <section className="py-20 lg:py-28">
@@ -54,7 +59,7 @@ export function ServicesOverview() {
           title="Solusi IT Lengkap untuk Bisnis Anda"
           subtitle="Kami menyediakan berbagai layanan IT profesional untuk mendukung pertumbuhan bisnis Anda."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
@@ -64,17 +69,17 @@ export function ServicesOverview() {
               viewport={{ once: true }}
             >
               <Link href={service.href} className="block group cursor-pointer">
-                <Card className="h-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 border-border">
-                  <CardHeader>
-                    <service.icon className="h-10 w-10 text-primary mb-3 group-hover:text-accent transition-colors duration-200" />
-                    <CardTitle className="font-heading text-lg">
-                      {service.title}
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                      {service.description}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
+                <div className="h-full p-6 lg:p-8 rounded-2xl bg-card border border-border hover:border-white/10 hover:card-glow transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-200">
+                    <service.icon className={`h-6 w-6 ${iconColors[i]}`} />
+                  </div>
+                  <h3 className="font-heading text-lg font-semibold text-foreground mb-2 group-hover:text-gradient transition-all duration-200">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
               </Link>
             </motion.div>
           ))}

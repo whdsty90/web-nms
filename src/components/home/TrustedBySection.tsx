@@ -13,7 +13,7 @@ const clients = [
 
 export function TrustedBySection() {
   return (
-    <section className="py-12 bg-muted/30 border-y border-border">
+    <section className="py-12 border-y border-white/5">
       <div className="container mx-auto px-4 lg:px-8">
         <p className="text-center text-sm text-muted-foreground mb-8 uppercase tracking-wider">
           Dipercaya oleh Perusahaan Terkemuka

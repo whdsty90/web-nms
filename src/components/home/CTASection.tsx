@@ -12,19 +12,19 @@ export function CTASection() {
   )
 
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+    <section className="py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto"
+          className="text-center max-w-3xl mx-auto p-10 lg:p-16 rounded-3xl bg-gradient-to-br from-blue-500/10 via-card to-cyan-500/10 border border-white/10"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold">
-            Siap Transformasi Digital?
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+            Siap <span className="text-gradient">Transformasi Digital</span>?
           </h2>
-          <p className="mt-4 text-primary-foreground/80 text-lg">
+          <p className="mt-4 text-muted-foreground text-lg">
             Konsultasikan kebutuhan IT bisnis Anda dengan tim ahli kami.
             Gratis, tanpa komitmen.
           </p>
@@ -32,7 +32,7 @@ export function CTASection() {
             <Button
               asChild
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground cursor-pointer"
+              className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground px-8 cursor-pointer"
             >
               <Link href="/contact">
                 Hubungi Kami
@@ -43,7 +43,7 @@ export function CTASection() {
               asChild
               size="lg"
               variant="outline"
-              className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 cursor-pointer"
+              className="rounded-full border-white/10 hover:bg-white/5 cursor-pointer"
             >
               <a
                 href={`https://wa.me/${waNumber}?text=${message}`}

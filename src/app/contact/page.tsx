@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { ContactForm } from '@/components/contact/ContactForm'
@@ -52,27 +51,24 @@ export default function ContactPage() {
 
           <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
             {/* Form */}
-            <Card>
-              <CardContent className="pt-6">
-                <h3 className="font-heading text-xl font-bold text-foreground mb-6">
-                  Kirim Pesan
-                </h3>
-                <ContactForm />
-              </CardContent>
-            </Card>
+            <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
+              <h3 className="font-heading text-xl font-bold text-foreground mb-6">
+                Kirim Pesan
+              </h3>
+              <ContactForm />
+            </div>
 
             {/* Info */}
             <div className="space-y-6">
-              <Card>
-                <CardContent className="pt-6">
+              <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
                   <h3 className="font-heading text-xl font-bold text-foreground mb-6">
                     Informasi Kontak
                   </h3>
                   <div className="space-y-5">
                     {contactInfo.map((info) => (
                       <div key={info.label} className="flex items-start gap-4">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 shrink-0">
-                          <info.icon className="h-5 w-5 text-primary" />
+                        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 shrink-0">
+                          <info.icon className="h-5 w-5 text-cyan-400" />
                         </div>
                         <div>
                           <p className="text-sm font-medium text-foreground">
@@ -101,16 +97,14 @@ export default function ContactPage() {
                       </a>
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
+              </div>
 
               {/* Map */}
-              <Card>
-                <CardContent className="pt-6">
+              <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
                   <h3 className="font-heading text-xl font-bold text-foreground mb-4">
                     Lokasi Kami
                   </h3>
-                  <div className="aspect-video rounded-lg overflow-hidden bg-muted">
+                  <div className="aspect-video rounded-xl overflow-hidden bg-secondary">
                     <iframe
                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253840.65295063498!2d112.6378!3d-7.2756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x3027a76e352be40!2sSurabaya!5e0!3m2!1sid!2sid!4v1"
                       width="100%"
@@ -122,8 +116,7 @@ export default function ContactPage() {
                       title="Lokasi CV Netizen Media Solusindo"
                     />
                   </div>
-                </CardContent>
-              </Card>
+              </div>
             </div>
           </div>
         </div>
