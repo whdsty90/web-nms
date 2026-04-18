@@ -183,7 +183,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full bg-accent hover:bg-accent/90 text-accent-foreground min-h-[48px] cursor-pointer"
+        className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground min-h-[48px] cursor-pointer"
       >
         {status === 'loading' ? (
           <>

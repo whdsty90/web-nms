@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 96%;
-    --card: 222 47% 7%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 47% 7%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 210 100% 52%;
+    --background: 230 25% 3%;
+    --foreground: 0 0% 93%;
+    --card: 230 20% 6%;
+    --card-foreground: 0 0% 93%;
+    --popover: 230 20% 6%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 225 100% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 222 30% 14%;
-    --secondary-foreground: 210 40% 96%;
-    --accent: 38 92% 50%;
+    --secondary: 230 15% 10%;
+    --secondary-foreground: 0 0% 93%;
+    --accent: 225 100% 58%;
     --accent-foreground: 0 0% 100%;
-    --muted: 222 30% 12%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 230 15% 10%;
+    --muted-foreground: 220 10% 50%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 222 20% 18%;
-    --input: 222 20% 18%;
-    --ring: 210 100% 52%;
+    --border: 230 15% 12%;
+    --input: 230 15% 10%;
+    --ring: 225 100% 58%;
     --radius: 0.75rem;
   }
 
@@ -40,9 +40,19 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-400;
   }
   .card-glow {
-    box-shadow: 0 0 40px -12px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 60px -15px rgba(59, 130, 246, 0.2);
+  }
+  .image-fade {
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+  .image-fade-left {
+    mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%),
+                linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
   }
 }

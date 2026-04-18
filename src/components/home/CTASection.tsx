@@ -32,7 +32,7 @@ export function CTASection() {
             <Button
               asChild
               size="lg"
-              className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground px-8 cursor-pointer"
+              className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 cursor-pointer"
             >
               <Link href="/contact">
                 Hubungi Kami

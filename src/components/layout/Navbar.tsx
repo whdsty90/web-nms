@@ -52,7 +52,7 @@ export function Navbar() {
         <div className="hidden md:block">
           <Button
             asChild
-            className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground px-6 cursor-pointer"
+            className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 cursor-pointer"
           >
             <Link href="/contact">Konsultasi Gratis</Link>
           </Button>
@@ -92,7 +92,7 @@ export function Navbar() {
               ))}
               <Button
                 asChild
-                className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground mt-4 cursor-pointer"
+                className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4 cursor-pointer"
               >
                 <Link href="/contact" onClick={() => setOpen(false)}>
                   Konsultasi Gratis

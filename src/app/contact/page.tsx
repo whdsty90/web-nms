@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, MessageCircle, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { SectionHeading } from '@/components/shared/SectionHeading'
 import { ContactForm } from '@/components/contact/ContactForm'
 
 export const metadata: Metadata = {
@@ -11,27 +10,13 @@ export const metadata: Metadata = {
 }
 
 const contactInfo = [
-  {
-    icon: MapPin,
-    label: 'Alamat',
-    value: 'Jl. Contoh No. 123, Surabaya, Jawa Timur 60000',
-  },
-  {
-    icon: Phone,
-    label: 'Telepon',
-    value: '+62 812-3456-7890',
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@netizenmedia.co.id',
-  },
-  {
-    icon: Clock,
-    label: 'Jam Operasional',
-    value: 'Senin - Jumat, 08:00 - 17:00 WIB',
-  },
+  { icon: MapPin, label: 'Alamat', value: 'Jl. Contoh No. 123, Surabaya, Jawa Timur 60000' },
+  { icon: Phone, label: 'Telepon', value: '+62 812-3456-7890' },
+  { icon: Mail, label: 'Email', value: 'info@netizenmedia.co.id' },
+  { icon: Clock, label: 'Jam Operasional', value: 'Senin - Jumat, 08:00 - 17:00 WIB' },
 ]
+
+const trustedLogos = ['Qapsule', 'Telkom', 'BCA Digital', 'Tokopedia', 'Gojek']
 
 export default function ContactPage() {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER || '6281234567890'
@@ -41,81 +26,75 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Kontak"
-            title="Hubungi Kami"
-            subtitle="Konsultasikan kebutuhan IT bisnis Anda. Gratis, tanpa komitmen."
-          />
+      <section className="py-20 lg:py-28 relative overflow-hidden">
+        {/* Ambient glow */}
+        <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-blue-600/8 rounded-full blur-[120px]" />
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            {/* Form */}
-            <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-6">
-                Kirim Pesan
-              </h3>
-              <ContactForm />
-            </div>
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-6xl mx-auto">
+            {/* Left - Text & info */}
+            <div>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs text-blue-400 mb-6">
+                <Zap className="h-3 w-3" />
+                OUR CUSTOMER FEEDBACK
+              </span>
+              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] tracking-tight mb-6">
+                Get in touch,<br />
+                let us know<br />
+                how we help
+              </h1>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-md">
+                Hubungi kami untuk konsultasi IT gratis atau kirim email ke{' '}
+                <a href="mailto:info@netizenmedia.co.id" className="text-blue-400 hover:underline">
+                  info@netizenmedia.co.id
+                </a>{' '}
+                dan kami akan segera merespons.
+              </p>
 
-            {/* Info */}
-            <div className="space-y-6">
-              <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
-                  <h3 className="font-heading text-xl font-bold text-foreground mb-6">
-                    Informasi Kontak
-                  </h3>
-                  <div className="space-y-5">
-                    {contactInfo.map((info) => (
-                      <div key={info.label} className="flex items-start gap-4">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 shrink-0">
-                          <info.icon className="h-5 w-5 text-cyan-400" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-foreground">
-                            {info.label}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            {info.value}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
+              <div className="space-y-4 mb-10">
+                {contactInfo.map((info) => (
+                  <div key={info.label} className="flex items-center gap-3">
+                    <info.icon className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">{info.value}</span>
                   </div>
-
-                  <div className="mt-8">
-                    <Button
-                      asChild
-                      className="w-full bg-green-500 hover:bg-green-600 text-white cursor-pointer"
-                    >
-                      <a
-                        href={`https://wa.me/${waNumber}?text=${message}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <MessageCircle className="mr-2 h-4 w-4" />
-                        Chat via WhatsApp
-                      </a>
-                    </Button>
-                  </div>
+                ))}
               </div>
 
-              {/* Map */}
-              <div className="rounded-2xl p-6 lg:p-8 bg-card border border-border">
-                  <h3 className="font-heading text-xl font-bold text-foreground mb-4">
-                    Lokasi Kami
-                  </h3>
-                  <div className="aspect-video rounded-xl overflow-hidden bg-secondary">
-                    <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253840.65295063498!2d112.6378!3d-7.2756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x3027a76e352be40!2sSurabaya!5e0!3m2!1sid!2sid!4v1"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="Lokasi CV Netizen Media Solusindo"
-                    />
-                  </div>
+              <p className="text-sm text-muted-foreground mb-4">Trusted by 500+ teams to empower people</p>
+              <div className="flex flex-wrap items-center gap-6">
+                {trustedLogos.map((name) => (
+                  <span key={name} className="flex items-center gap-1.5 text-muted-foreground/50">
+                    <span className="text-blue-400">◎</span>
+                    <span className="font-heading font-semibold text-sm">{name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right - Form card */}
+            <div className="rounded-2xl p-8 lg:p-10 bg-card border border-white/8 card-glow">
+              <h3 className="font-heading text-2xl font-bold text-foreground mb-2">
+                Connect with us
+              </h3>
+              <p className="text-sm text-muted-foreground mb-8">
+                Kirim pesan dan tim kami akan segera menghubungi Anda.
+              </p>
+              <ContactForm />
+
+              <div className="mt-6">
+                <Button
+                  asChild
+                  className="w-full rounded-full bg-green-500 hover:bg-green-600 text-white cursor-pointer"
+                >
+                  <a
+                    href={`https://wa.me/${waNumber}?text=${message}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle className="mr-2 h-4 w-4" />
+                    Chat via WhatsApp
+                  </a>
+                </Button>
               </div>
             </div>
           </div>
