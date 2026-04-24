@@ -32,7 +32,7 @@ export function SectionHeading({
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto">
+        <p className={cn("mt-4 text-muted-foreground text-lg max-w-2xl", align === 'center' && 'mx-auto')}>
           {subtitle}
         </p>
       )}

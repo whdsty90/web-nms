@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#060c18"/><stop offset="100%" style="stop-color:#0a1628"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="35"/></filter>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg)"/>
+  <ellipse cx="300" cy="170" rx="260" ry="150" fill="#10b981" opacity="0.06" filter="url(#glow)"/>
+  <!-- Grafana-style dashboard -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="540" height="300" rx="8" fill="#0c1a2e" stroke="#1e3a5f" stroke-width="1.5"/>
+    <!-- Header -->
+    <rect x="0" y="0" width="540" height="32" rx="8" fill="#0f2040"/>
+    <rect x="0" y="20" width="540" height="12" fill="#0f2040"/>
+    <circle cx="16" cy="16" r="5" fill="#ef4444" opacity="0.6"/><circle cx="30" cy="16" r="5" fill="#f59e0b" opacity="0.6"/><circle cx="44" cy="16" r="5" fill="#10b981" opacity="0.6"/>
+    <text x="270" y="20" text-anchor="middle" font-family="monospace" font-size="10" fill="#6b7280">Prometheus + Grafana — Server Fleet Monitor</text>
+    <!-- Graph 1: CPU -->
+    <g transform="translate(15, 45)">
+      <text x="0" y="10" font-family="monospace" font-size="9" fill="#10b981">CPU % — 15 servers</text>
+      <rect x="0" y="16" width="245" height="80" rx="4" fill="#071220"/>
+      <!-- Sparklines -->
+      <polyline points="5,80 20,60 35,70 50,45 65,55 80,38 95,50 110,35 125,45 130,30 145,42 160,28 175,38 190,22 205,35 220,25 240,30"
+                fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.8" transform="translate(0,0)"/>
+      <polyline points="5,75 20,70 35,65 50,72 65,60 80,68 95,55 110,62 125,58 140,65 155,52 170,60 185,55 200,63 220,56 240,61"
+                fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.5"/>
+      <text x="240" y="12" text-anchor="end" font-family="monospace" font-size="8" fill="#10b981">avg: 34%</text>
+    </g>
+    <!-- Graph 2: Memory -->
+    <g transform="translate(280, 45)">
+      <text x="0" y="10" font-family="monospace" font-size="9" fill="#3b82f6">Memory Usage</text>
+      <rect x="0" y="16" width="245" height="80" rx="4" fill="#071220"/>
+      <polyline points="5,40 25,42 45,38 65,45 85,42 105,50 125,46 145,52 165,48 185,55 205,50 225,57 240,53"
+                fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0.8"/>
+      <path d="M5,96 L5,40 L25,42 L45,38 L65,45 L85,42 L105,50 L125,46 L145,52 L165,48 L185,55 L205,50 L225,57 L240,53 L240,96 Z"
+            fill="#3b82f6" opacity="0.08"/>
+      <text x="240" y="12" text-anchor="end" font-family="monospace" font-size="8" fill="#3b82f6">68% used</text>
+    </g>
+    <!-- Server status grid -->
+    <g transform="translate(15, 145)">
+      <text x="0" y="10" font-family="monospace" font-size="9" fill="#6b7280">SERVER STATUS (15/15 UP)</text>
+      <g transform="translate(0, 18)">
+        <!-- 15 server boxes -->
+        <g fill="#10b981">
+          <rect x="0" y="0" width="30" height="20" rx="3"/><rect x="35" y="0" width="30" height="20" rx="3"/>
+          <rect x="70" y="0" width="30" height="20" rx="3"/><rect x="105" y="0" width="30" height="20" rx="3"/>
+          <rect x="140" y="0" width="30" height="20" rx="3"/><rect x="175" y="0" width="30" height="20" rx="3"/>
+          <rect x="210" y="0" width="30" height="20" rx="3"/><rect x="245" y="0" width="30" height="20" rx="3"/>
+          <rect x="280" y="0" width="30" height="20" rx="3"/><rect x="315" y="0" width="30" height="20" rx="3"/>
+          <rect x="350" y="0" width="30" height="20" rx="3"/><rect x="385" y="0" width="30" height="20" rx="3"/>
+          <rect x="420" y="0" width="30" height="20" rx="3"/><rect x="455" y="0" width="30" height="20" rx="3"/>
+          <rect x="490" y="0" width="30" height="20" rx="3"/>
+        </g>
+        <g font-family="monospace" font-size="7" fill="#071220">
+          <text x="15" y="14" text-anchor="middle">SV01</text><text x="50" y="14" text-anchor="middle">SV02</text>
+          <text x="85" y="14" text-anchor="middle">SV03</text><text x="120" y="14" text-anchor="middle">SV04</text>
+          <text x="155" y="14" text-anchor="middle">SV05</text><text x="190" y="14" text-anchor="middle">DB01</text>
+          <text x="225" y="14" text-anchor="middle">DB02</text><text x="260" y="14" text-anchor="middle">WEB1</text>
+          <text x="295" y="14" text-anchor="middle">WEB2</text><text x="330" y="14" text-anchor="middle">API1</text>
+          <text x="365" y="14" text-anchor="middle">CDN</text><text x="400" y="14" text-anchor="middle">BKP1</text>
+          <text x="435" y="14" text-anchor="middle">MQ01</text><text x="470" y="14" text-anchor="middle">MON</text>
+          <text x="505" y="14" text-anchor="middle">LOG</text>
+        </g>
+      </g>
+    </g>
+    <!-- Alerts section -->
+    <g transform="translate(15, 215)">
+      <text x="0" y="10" font-family="monospace" font-size="9" fill="#6b7280">ALERTS</text>
+      <g font-family="monospace" font-size="8" transform="translate(0, 18)">
+        <rect x="0" y="0" width="8" height="8" rx="2" fill="#10b981"/><text x="14" y="8" fill="#9ca3af">[RESOLVED] SV03 high CPU spike — 09:14:22</text>
+        <rect x="0" y="18" width="8" height="8" rx="2" fill="#f59e0b"/><text x="14" y="26" fill="#9ca3af">[WARN] DB01 disk usage 78% — action pending</text>
+        <rect x="0" y="36" width="8" height="8" rx="2" fill="#10b981"/><text x="14" y="44" fill="#9ca3af">[OK] All backups verified — 03:00:01</text>
+        <rect x="0" y="54" width="8" height="8" rx="2" fill="#10b981"/><text x="14" y="62" fill="#9ca3af">[OK] SSL certificates valid — 89 days remaining</text>
+      </g>
+    </g>
+    <!-- MTTR stat -->
+    <g transform="translate(400, 195)">
+      <rect x="0" y="0" width="130" height="80" rx="6" fill="#071220" stroke="#10b981" stroke-width="1"/>
+      <text x="65" y="20" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280">MTTR</text>
+      <text x="65" y="48" text-anchor="middle" font-family="monospace" font-size="28" font-weight="bold" fill="#10b981">15m</text>
+      <text x="65" y="66" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280">was: 4 hours</text>
+    </g>
+  </g>
+</svg>

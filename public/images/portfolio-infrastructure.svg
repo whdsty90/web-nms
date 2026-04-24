@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#060e1a"/><stop offset="100%" style="stop-color:#0a1828"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg)"/>
+  <ellipse cx="300" cy="170" rx="250" ry="150" fill="#3b82f6" opacity="0.06" filter="url(#glow)"/>
+  <!-- Floor plan top view -->
+  <!-- Building outline (3 floors) -->
+  <rect x="60" y="40" width="480" height="260" rx="6" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+  <!-- Floor dividers -->
+  <line x1="60" y1="127" x2="540" y2="127" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="60" y1="213" x2="540" y2="213" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Floor labels -->
+  <text x="42" y="90" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280" transform="rotate(-90,42,90)">Floor 3</text>
+  <text x="42" y="175" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280" transform="rotate(-90,42,175)">Floor 2</text>
+  <text x="42" y="258" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280" transform="rotate(-90,42,258)">Floor 1</text>
+  <!-- Network nodes each floor -->
+  <g>
+    <!-- Floor 1 -->
+    <circle cx="150" cy="250" r="12" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <text x="150" y="254" text-anchor="middle" font-family="monospace" font-size="7" fill="#3b82f6">SW</text>
+    <circle cx="280" cy="250" r="12" fill="#0a1628" stroke="#10b981" stroke-width="2"/>
+    <text x="280" y="254" text-anchor="middle" font-family="monospace" font-size="7" fill="#10b981">AP</text>
+    <circle cx="410" cy="250" r="12" fill="#0a1628" stroke="#f59e0b" stroke-width="2"/>
+    <text x="410" y="254" text-anchor="middle" font-family="monospace" font-size="7" fill="#f59e0b">CAM</text>
+    <circle cx="480" cy="250" r="8" fill="#0a1628" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="480" y="253" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef4444">DR</text>
+    <!-- Floor 1 connections -->
+    <line x1="162" y1="250" x2="268" y2="250" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <line x1="292" y1="250" x2="398" y2="250" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <line x1="422" y1="250" x2="472" y2="250" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <!-- Floor 2 -->
+    <circle cx="150" cy="165" r="12" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <text x="150" y="169" text-anchor="middle" font-family="monospace" font-size="7" fill="#3b82f6">SW</text>
+    <circle cx="280" cy="165" r="12" fill="#0a1628" stroke="#10b981" stroke-width="2"/>
+    <text x="280" y="169" text-anchor="middle" font-family="monospace" font-size="7" fill="#10b981">AP</text>
+    <circle cx="410" cy="165" r="12" fill="#0a1628" stroke="#f59e0b" stroke-width="2"/>
+    <text x="410" y="169" text-anchor="middle" font-family="monospace" font-size="7" fill="#f59e0b">CAM</text>
+    <!-- Floor 2 connections -->
+    <line x1="162" y1="165" x2="268" y2="165" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <line x1="292" y1="165" x2="398" y2="165" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <!-- Floor 3 -->
+    <circle cx="150" cy="80" r="12" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <text x="150" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#3b82f6">SW</text>
+    <circle cx="280" cy="80" r="12" fill="#0a1628" stroke="#10b981" stroke-width="2"/>
+    <text x="280" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#10b981">AP</text>
+    <circle cx="410" cy="80" r="12" fill="#0a1628" stroke="#f59e0b" stroke-width="2"/>
+    <text x="410" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#f59e0b">CAM</text>
+    <!-- Floor 3 connections -->
+    <line x1="162" y1="80" x2="268" y2="80" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <line x1="292" y1="80" x2="398" y2="80" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/>
+    <!-- Vertical (riser) connections -->
+    <line x1="150" y1="92" x2="150" y2="153" stroke="#3b82f6" stroke-width="2" opacity="0.5" stroke-dasharray="4,3"/>
+    <line x1="150" y1="177" x2="150" y2="238" stroke="#3b82f6" stroke-width="2" opacity="0.5" stroke-dasharray="4,3"/>
+    <!-- Core switch (right side) -->
+    <rect x="500" y="130" width="30" height="80" rx="4" fill="#0d1e38" stroke="#3b82f6" stroke-width="2"/>
+    <text x="515" y="162" text-anchor="middle" font-family="monospace" font-size="6" fill="#3b82f6" transform="rotate(90,515,170)">CORE SW</text>
+    <line x1="422" y1="80" x2="500" y2="155" stroke="#06b6d4" stroke-width="1.5" opacity="0.3" stroke-dasharray="4,3"/>
+    <line x1="422" y1="165" x2="500" y2="170" stroke="#06b6d4" stroke-width="1.5" opacity="0.3" stroke-dasharray="4,3"/>
+    <line x1="422" y1="250" x2="500" y2="185" stroke="#06b6d4" stroke-width="1.5" opacity="0.3" stroke-dasharray="4,3"/>
+  </g>
+  <!-- Legend -->
+  <g transform="translate(70, 305)">
+    <circle cx="0" cy="4" r="5" fill="none" stroke="#3b82f6" stroke-width="1.5"/><text x="10" y="8" font-family="monospace" font-size="8" fill="#6b7280">Switch</text>
+    <circle cx="70" cy="4" r="5" fill="none" stroke="#10b981" stroke-width="1.5"/><text x="80" y="8" font-family="monospace" font-size="8" fill="#6b7280">Access Point</text>
+    <circle cx="170" cy="4" r="5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><text x="180" y="8" font-family="monospace" font-size="8" fill="#6b7280">CCTV</text>
+    <circle cx="230" cy="4" r="5" fill="none" stroke="#ef4444" stroke-width="1.5"/><text x="240" y="8" font-family="monospace" font-size="8" fill="#6b7280">Access Control</text>
+  </g>
+</svg>

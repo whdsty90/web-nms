@@ -1,10 +1,32 @@
 'use client'
 
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+
+const DEFAULT_IMAGES = [
+  { src: '/images/hero-1.svg', alt: 'IT Professional' },
+  { src: '/images/hero-2.svg', alt: 'Business Technology Consultant' },
+  { src: '/images/hero-3.svg', alt: 'Team Collaboration' },
+  { src: '/images/hero-4.svg', alt: 'Cybersecurity Operations' },
+]
+
+const DEFAULT_PILLS = ['Infrastructure 24/7', 'Cybersecurity Certified', 'Cloud Migration Expert']
+
+export interface HeroSectionProps {
+  tagline?: string
+  headline?: string
+  subheadline?: string
+  note?: string
+  primaryCTA?: { text: string; url: string }
+  secondaryCTA?: { text: string; url: string }
+  featurePills?: string[]
+  stats?: { value: string; label: string }[]
+  images?: { src: string; alt: string }[]
+}
 
 function GeoShape({ className }: { className?: string }) {
   return (
@@ -15,7 +37,28 @@ function GeoShape({ className }: { className?: string }) {
   )
 }
 
-export function HeroSection() {
+export function HeroSection({
+  tagline = 'Professional IT Consultant',
+  headline = 'Empowering Superior IT Solutions for Business',
+  subheadline = 'Infrastructure, security, and digital development — everything your business needs to succeed in the digital era.',
+  note = 'Building Enterprise Growth: An Efficient Blueprint',
+  primaryCTA = { text: 'Free Consultation', url: '/contact' },
+  secondaryCTA = { text: 'Explore more', url: '/services' },
+  featurePills = DEFAULT_PILLS,
+  stats = [{ value: '50+', label: 'Client & Partners' }],
+  images = DEFAULT_IMAGES,
+}: HeroSectionProps) {
+  const [current, setCurrent] = useState(0)
+
+  const next = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % images.length)
+  }, [images.length])
+
+  useEffect(() => {
+    const timer = setInterval(next, 5000)
+    return () => clearInterval(timer)
+  }, [next])
+
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       {/* Ambient blue glow */}
@@ -47,16 +90,13 @@ export function HeroSection() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-sm text-blue-400 mb-8">
               <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-              IT Consultant Profesional
+              {tagline}
             </span>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground leading-[1.08] tracking-tight">
-              Empowering{' '}
-              <span className="text-gradient">Superior</span>{' '}
-              IT Solutions for Business
+              {headline}
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
-              Infrastructure, keamanan, dan pengembangan digital — semua yang
-              bisnis Anda butuhkan untuk sukses di era digital.
+              {subheadline}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button
@@ -64,8 +104,8 @@ export function HeroSection() {
                 size="lg"
                 className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-12 text-base cursor-pointer"
               >
-                <Link href="/contact">
-                  Konsultasi Gratis
+                <Link href={primaryCTA.url}>
+                  {primaryCTA.text}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -75,13 +115,13 @@ export function HeroSection() {
                 variant="outline"
                 className="rounded-full border-white/10 hover:bg-white/5 px-8 h-12 text-base cursor-pointer"
               >
-                <Link href="/services">Explore more</Link>
+                <Link href={secondaryCTA.url}>{secondaryCTA.text}</Link>
               </Button>
             </div>
 
             {/* Handwritten-style note */}
             <p className="mt-8 text-sm text-muted-foreground italic">
-              Building Enterprise Growth: An Efficient Blueprint
+              {note}
             </p>
           </motion.div>
 
@@ -92,19 +132,44 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="relative hidden lg:block"
           >
-            {/* Hero Image - blends into background */}
-            <div className="relative rounded-2xl overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&h=800&fit=crop&crop=face"
-                alt="IT Professional"
-                width={700}
-                height={800}
-                className="w-full h-[550px] object-cover object-top rounded-2xl image-fade"
-                priority
-              />
+            {/* Hero Image Slideshow - crossfade with blending */}
+            <div className="relative rounded-2xl overflow-hidden h-[550px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 1, ease: 'easeInOut' }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={images[current].src}
+                    alt={images[current].alt}
+                    fill
+                    className="object-cover object-top rounded-2xl image-fade"
+                    priority={current === 0}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </motion.div>
+              </AnimatePresence>
               {/* Dark overlay gradient for blending */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-l from-background/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent z-[1]" />
+              <div className="absolute inset-0 bg-gradient-to-l from-background/60 to-transparent z-[1]" />
+
+              {/* Slide indicators */}
+              <div className="absolute bottom-6 left-6 flex gap-2 z-[2]">
+                {images.map((_: { src: string; alt: string }, i: number) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrent(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      i === current ? 'w-8 bg-blue-400' : 'w-4 bg-white/20 hover:bg-white/40'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Floating Stats Card */}
@@ -115,24 +180,15 @@ export function HeroSection() {
               className="absolute top-8 right-4 bg-card/90 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-4 flex items-center gap-3"
             >
               <div className="flex -space-x-2">
-                {[
-                  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face',
-                  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face',
-                  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face',
-                ].map((src, i) => (
-                  <Image
-                    key={i}
-                    src={src}
-                    alt={`Client ${i + 1}`}
-                    width={32}
-                    height={32}
-                    className="w-8 h-8 rounded-full border-2 border-card object-cover"
-                  />
+                {['bg-blue-500', 'bg-emerald-500', 'bg-violet-500'].map((color, i) => (
+                  <div key={i} className={`w-8 h-8 rounded-full border-2 border-card ${color} flex items-center justify-center text-white text-[10px] font-bold`}>
+                    {String.fromCharCode(65 + i)}
+                  </div>
                 ))}
               </div>
               <div>
-                <p className="text-foreground font-bold text-sm">50+</p>
-                <p className="text-muted-foreground text-xs">Client & Partners</p>
+                <p className="text-foreground font-bold text-sm">{stats[0]?.value ?? '50+'}</p>
+                <p className="text-muted-foreground text-xs">{stats[0]?.label ?? 'Client & Partners'}</p>
               </div>
             </motion.div>
 
@@ -143,7 +199,7 @@ export function HeroSection() {
               transition={{ delay: 0.7, duration: 0.4 }}
               className="absolute bottom-24 right-4 flex flex-col gap-2"
             >
-              {['Infrastructure 24/7', 'Cybersecurity Certified', 'Cloud Migration Expert'].map((text) => (
+              {featurePills.map((text: string) => (
                 <div
                   key={text}
                   className="bg-card/80 backdrop-blur-xl border border-white/10 rounded-full px-4 py-2 text-xs text-muted-foreground"

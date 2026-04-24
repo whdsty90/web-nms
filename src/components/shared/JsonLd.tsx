@@ -19,7 +19,7 @@ export function OrganizationJsonLd() {
     url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
     logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/logo.png`,
     description:
-      'Konsultan IT profesional: Infrastructure, System Admin, Cybersecurity, Web Development, Cloud Administration.',
+      'Professional IT Consultant: Infrastructure, System Admin, Cybersecurity, Web Development, Cloud Administration.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Jl. Contoh No. 123',
@@ -45,7 +45,7 @@ export function LocalBusinessJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'CV Netizen Media Solusindo',
-    description: 'Konsultan IT profesional di Surabaya',
+    description: 'Professional IT Consultant in Surabaya',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
     telephone: '+62-812-3456-7890',
     email: 'info@netizenmedia.co.id',

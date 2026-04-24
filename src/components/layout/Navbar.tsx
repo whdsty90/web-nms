@@ -10,11 +10,11 @@ import { cn } from '@/lib/utils'
 
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'Tentang', href: '/about' },
-  { label: 'Layanan', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Kontak', href: '/contact' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export function Navbar() {
@@ -54,7 +54,7 @@ export function Navbar() {
             asChild
             className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 cursor-pointer"
           >
-            <Link href="/contact">Konsultasi Gratis</Link>
+            <Link href="/contact">Free Consultation</Link>
           </Button>
         </div>
 
@@ -95,7 +95,7 @@ export function Navbar() {
                 className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4 cursor-pointer"
               >
                 <Link href="/contact" onClick={() => setOpen(false)}>
-                  Konsultasi Gratis
+                  Free Consultation
                 </Link>
               </Button>
             </div>

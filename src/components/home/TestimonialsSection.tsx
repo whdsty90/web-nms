@@ -6,26 +6,23 @@ import { Star, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 
-const testimonials = [
+const DEFAULT_TESTIMONIALS = [
   {
-    quote:
-      'Tim NMS sangat profesional dan responsif. Infrastruktur jaringan kami sekarang jauh lebih stabil dan aman.',
+    quote: 'The NMS team is very professional and responsive. Our network infrastructure is now much more stable and secure.',
     name: 'Ahmad Fauzi',
     title: 'IT Director',
     company: 'PT Global Teknologi',
     rating: 5,
   },
   {
-    quote:
-      'Migrasi cloud berjalan lancar tanpa downtime. Penghematan biaya infrastruktur kami mencapai 40%.',
+    quote: 'Cloud migration went smoothly with zero downtime. Our infrastructure cost savings reached 40%.',
     name: 'Sarah Wijaya',
     title: 'CTO',
     company: 'Startup Inovasi Digital',
     rating: 5,
   },
   {
-    quote:
-      'Website yang dibuatkan sangat modern dan cepat. Konversi kami meningkat signifikan sejak launch.',
+    quote: 'The website they built is very modern and fast. Our conversion rate increased significantly since launch.',
     name: 'Budi Santoso',
     title: 'Marketing Manager',
     company: 'Retail Mart Indonesia',
@@ -33,17 +30,29 @@ const testimonials = [
   },
 ]
 
-export function TestimonialsSection() {
+export interface TestimonialItem {
+  quote: string
+  name: string
+  title: string
+  company: string
+  rating: number
+}
+
+interface Props {
+  testimonials?: TestimonialItem[]
+}
+
+export function TestimonialsSection({ testimonials = DEFAULT_TESTIMONIALS }: Props) {
   const [current, setCurrent] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    if (isPaused) return
+    if (isPaused || testimonials.length === 0) return
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % testimonials.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [isPaused])
+  }, [isPaused, testimonials.length])
 
   const prev = () => setCurrent((c) => (c - 1 + testimonials.length) % testimonials.length)
   const next = () => setCurrent((c) => (c + 1) % testimonials.length)
@@ -52,9 +61,9 @@ export function TestimonialsSection() {
     <section className="py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeading
-          eyebrow="Testimoni"
-          title="Apa Kata Client Kami"
-          subtitle="Kepuasan client adalah prioritas utama kami."
+          eyebrow="Testimonials"
+          title="What Our Clients Say"
+          subtitle="Client satisfaction is our top priority."
         />
         <div
           className="relative max-w-2xl mx-auto p-8 lg:p-12 rounded-2xl bg-card border border-border"

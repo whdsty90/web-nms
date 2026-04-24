@@ -3,6 +3,7 @@ export interface PortfolioItem {
   title: string
   client: string
   category: string
+  image: string
   challenge: string
   solution: string
   result: string
@@ -13,92 +14,98 @@ export interface PortfolioItem {
 export const portfolioItems: PortfolioItem[] = [
   {
     slug: 'migrasi-cloud-enterprise',
-    title: 'Migrasi Cloud Enterprise',
+    title: 'Enterprise Cloud Migration',
     client: 'PT Global Teknologi',
     category: 'cloud',
+    image: '/images/portfolio-cloud.svg',
     challenge:
-      'Infrastruktur on-premise yang mahal dan sulit di-scale untuk menangani lonjakan traffic 10x saat peak season.',
+      'Expensive on-premise infrastructure that was difficult to scale for handling 10x traffic spikes during peak season.',
     solution:
-      'Migrasi bertahap ke AWS dengan arsitektur microservices, auto-scaling group, dan multi-AZ deployment untuk high availability.',
+      'Phased migration to AWS with microservices architecture, auto-scaling groups, and multi-AZ deployment for high availability.',
     result:
-      'Penghematan biaya infrastruktur 40%, uptime 99.9%, dan kemampuan scale otomatis saat peak.',
+      '40% infrastructure cost savings, 99.9% uptime, and automatic scaling capability during peak.',
     technologies: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'CloudWatch'],
     featured: true,
   },
   {
     slug: 'sistem-keamanan-jaringan',
-    title: 'Sistem Keamanan Jaringan',
+    title: 'Network Security System',
     client: 'Bank Digital Nusantara',
     category: 'cybersecurity',
+    image: '/images/portfolio-security.svg',
     challenge:
-      'Meningkatnya ancaman siber dengan rata-rata 500 percobaan serangan per hari dan kebutuhan compliance PCI-DSS.',
+      'Increasing cyber threats with an average of 500 attack attempts per day and PCI-DSS compliance requirements.',
     solution:
-      'Implementasi multi-layer security: next-gen firewall, IDS/IPS, SIEM, dan security awareness training untuk 200+ karyawan.',
+      'Multi-layer security implementation: next-gen firewall, IDS/IPS, SIEM, and security awareness training for 200+ employees.',
     result:
-      'Zero breach dalam 2 tahun, compliance PCI-DSS tercapai, dan response time insiden turun 80%.',
+      'Zero breach in 2 years, PCI-DSS compliance achieved, and incident response time reduced by 80%.',
     technologies: ['Fortinet', 'Splunk', 'CrowdStrike', 'Nessus', 'Wireshark'],
     featured: true,
   },
   {
     slug: 'platform-ecommerce-custom',
-    title: 'Platform E-Commerce Custom',
+    title: 'Custom E-Commerce Platform',
     client: 'Retail Mart Indonesia',
     category: 'webdev',
+    image: '/images/portfolio-ecommerce.svg',
     challenge:
-      'Website lama dengan load time >8 detik, bounce rate 70%, dan tidak mobile-friendly.',
+      'Legacy website with >8 second load time, 70% bounce rate, and not mobile-friendly.',
     solution:
-      'Redesign total dengan Next.js, headless CMS, optimasi gambar, dan progressive web app features.',
+      'Complete redesign with Next.js, headless CMS, image optimization, and progressive web app features.',
     result:
-      'Load time <2 detik, peningkatan konversi 65%, dan bounce rate turun ke 25%.',
+      'Load time <2 seconds, 65% conversion increase, and bounce rate dropped to 25%.',
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Vercel'],
     featured: true,
   },
   {
     slug: 'setup-infrastruktur-kantor',
-    title: 'Setup Infrastruktur Kantor Baru',
+    title: 'New Office Infrastructure Setup',
     client: 'PT Maju Bersama',
     category: 'infrastructure',
+    image: '/images/portfolio-infrastructure.svg',
     challenge:
-      'Kantor baru 3 lantai membutuhkan jaringan, server, CCTV, dan access control dari nol.',
+      'New 3-story office needed network, server, CCTV, and access control from scratch.',
     solution:
-      'Desain dan implementasi full infrastructure: structured cabling, rack server, WiFi enterprise, CCTV 32 kamera, dan fingerprint access.',
+      'Full infrastructure design and implementation: structured cabling, rack server, enterprise WiFi, 32-camera CCTV, and fingerprint access.',
     result:
-      'Infrastruktur siap operasi dalam 3 minggu, zero downtime sejak go-live.',
+      'Infrastructure operational in 3 weeks, zero downtime since go-live.',
     technologies: ['Cisco', 'UniFi', 'Hikvision', 'Dell PowerEdge', 'pfSense'],
     featured: false,
   },
   {
     slug: 'managed-server-monitoring',
-    title: 'Managed Server & Monitoring 24/7',
+    title: 'Managed Server & 24/7 Monitoring',
     client: 'Startup Fintech ABC',
     category: 'sysadmin',
+    image: '/images/portfolio-sysadmin.svg',
     challenge:
-      'Tim internal tidak mampu monitoring 15+ server 24/7, sering terjadi downtime malam hari tanpa deteksi.',
+      'Internal team unable to monitor 15+ servers 24/7, frequent nighttime downtime went undetected.',
     solution:
-      'Setup Prometheus + Grafana monitoring stack, alerting via PagerDuty, dan dedicated on-call team.',
+      'Setup Prometheus + Grafana monitoring stack, alerting via PagerDuty, and dedicated on-call team.',
     result:
-      'MTTR turun dari 4 jam ke 15 menit, uptime naik dari 95% ke 99.95%.',
+      'MTTR reduced from 4 hours to 15 minutes, uptime increased from 95% to 99.95%.',
     technologies: ['Prometheus', 'Grafana', 'Ansible', 'PagerDuty', 'Linux'],
     featured: false,
   },
   {
     slug: 'transformasi-digital-manufacturing',
-    title: 'Transformasi Digital Manufacturing',
+    title: 'Manufacturing Digital Transformation',
     client: 'PT Industri Jaya',
     category: 'consulting',
+    image: '/images/portfolio-consulting.svg',
     challenge:
-      'Proses bisnis masih manual dengan spreadsheet, data silo antar departemen, dan tidak ada visibility real-time.',
+      'Business processes still manual with spreadsheets, data silos between departments, and no real-time visibility.',
     solution:
-      'IT roadmap 3 tahun, implementasi ERP, integrasi IoT untuk production monitoring, dan dashboard real-time.',
+      '3-year IT roadmap, ERP implementation, IoT integration for production monitoring, and real-time dashboard.',
     result:
-      'Efisiensi operasional naik 35%, pengurangan human error 60%, dan reporting dari 3 hari menjadi real-time.',
+      '35% increase in operational efficiency, 60% reduction in human error, and reporting from 3 days to real-time.',
     technologies: ['SAP', 'Power BI', 'IoT Sensors', 'Azure', 'Python'],
     featured: false,
   },
 ]
 
 export const categories = [
-  { value: 'all', label: 'Semua' },
+  { value: 'all', label: 'All' },
   { value: 'infrastructure', label: 'Infrastructure' },
   { value: 'sysadmin', label: 'System Admin' },
   { value: 'cybersecurity', label: 'Cybersecurity' },

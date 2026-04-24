@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0a1628"/><stop offset="100%" style="stop-color:#0d1e35"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="195" fill="#0c1a2e" stroke="#1e3a5f" stroke-width="2"/>
+  <!-- Server rack background -->
+  <g opacity="0.2">
+    <rect x="30" y="80" width="80" height="240" rx="5" fill="#0f2040" stroke="#1e3a5f" stroke-width="1"/>
+    <rect x="290" y="80" width="80" height="240" rx="5" fill="#0f2040" stroke="#1e3a5f" stroke-width="1"/>
+    <g fill="#10b981" opacity="0.6">
+      <circle cx="45" cy="105" r="3"/><circle cx="55" cy="105" r="3"/>
+      <circle cx="45" cy="125" r="3"/><circle cx="55" cy="125" r="3"/>
+      <circle cx="45" cy="145" r="3"/><circle cx="55" cy="145" r="3"/>
+    </g>
+    <g fill="#10b981" opacity="0.6">
+      <circle cx="305" cy="105" r="3"/><circle cx="315" cy="105" r="3"/>
+      <circle cx="305" cy="125" r="3"/><circle cx="315" cy="125" r="3"/>
+      <circle cx="305" cy="145" r="3"/><circle cx="315" cy="145" r="3"/>
+    </g>
+  </g>
+  <!-- Person silhouette -->
+  <g opacity="0.85">
+    <circle cx="200" cy="180" r="72" fill="#906040"/>
+    <!-- Body -->
+    <path d="M148 242 Q148 215 200 215 Q252 215 252 242 L252 380 L148 380 Z" fill="#1a3050"/>
+    <path d="M148 250 L175 282 L200 265 L225 282 L252 250 L252 380 L148 380 Z" fill="#12213a"/>
+    <!-- Hair short -->
+    <path d="M133 165 Q133 120 200 115 Q267 120 267 165 L265 145 Q255 108 200 105 Q145 108 135 145 Z" fill="#1a0f08"/>
+    <!-- Headset/earpiece -->
+    <rect x="125" y="162" width="16" height="24" rx="6" fill="#0f1e35" stroke="#3b82f6" stroke-width="1.5"/>
+    <line x1="133" y1="155" x2="133" y2="162" stroke="#3b82f6" stroke-width="2"/>
+    <!-- Eyes -->
+    <ellipse cx="178" cy="186" rx="10" ry="9" fill="#3d2010"/>
+    <ellipse cx="222" cy="186" rx="10" ry="9" fill="#3d2010"/>
+    <circle cx="181" cy="183" r="3" fill="white" opacity="0.4"/>
+    <circle cx="225" cy="183" r="3" fill="white" opacity="0.4"/>
+    <path d="M186 210 Q200 220 214 210" fill="none" stroke="#7a4828" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <ellipse cx="130" cy="188" rx="11" ry="16" fill="#836038"/>
+    <ellipse cx="270" cy="188" rx="11" ry="16" fill="#836038"/>
+  </g>
+  <!-- Terminal text floating -->
+  <g font-family="monospace" font-size="9" opacity="0.3">
+    <text x="120" y="50" fill="#10b981">$ systemctl status nginx</text>
+    <text x="130" y="64" fill="#6b7280">● nginx.service - active (running)</text>
+    <text x="200" y="350" fill="#3b82f6">$ df -h | grep /dev</text>
+  </g>
+  <circle cx="200" cy="200" r="195" fill="none" stroke="#10b981" stroke-width="1" opacity="0.2"/>
+</svg>

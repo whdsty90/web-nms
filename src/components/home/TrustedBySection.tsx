@@ -1,19 +1,30 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
-const clients = [
-  { name: 'Qapsule', icon: '◎' },
-  { name: 'Telkom', icon: '◈' },
-  { name: 'BCA Digital', icon: '◆' },
-  { name: 'Pertamina', icon: '◇' },
-  { name: 'Tokopedia', icon: '⬡' },
-  { name: 'Gojek', icon: '●' },
-  { name: 'Astra Intl', icon: '◈' },
-  { name: 'Bukalapak', icon: '◎' },
+const DEFAULT_CLIENTS = [
+  { name: 'Qapsule', icon: '◎', logoUrl: null },
+  { name: 'Telkom', icon: '◈', logoUrl: null },
+  { name: 'BCA Digital', icon: '◆', logoUrl: null },
+  { name: 'Pertamina', icon: '◇', logoUrl: null },
+  { name: 'Tokopedia', icon: '⭡', logoUrl: null },
+  { name: 'Gojek', icon: '●', logoUrl: null },
+  { name: 'Astra Intl', icon: '◈', logoUrl: null },
+  { name: 'Bukalapak', icon: '◎', logoUrl: null },
 ]
 
-export function TrustedBySection() {
+const ICONS = ['◎', '◈', '◆', '◇', '⭡', '●']
+
+export interface TrustedBySectionProps {
+  heading?: string
+  clients?: { name: string; logoUrl?: string | null }[]
+}
+
+export function TrustedBySection({
+  heading = 'Trusted by Companies Across Indonesia',
+  clients = DEFAULT_CLIENTS,
+}: TrustedBySectionProps) {
   return (
     <section className="py-20 lg:py-28 relative overflow-hidden">
       {/* Floating geometric shape */}
@@ -36,12 +47,8 @@ export function TrustedBySection() {
           className="text-center mb-12"
         >
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-            Trusted by 150,000+ content<br />
-            creators agencies
+            {heading}
           </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            Quizzes are working for them — and they can for you too.
-          </p>
         </motion.div>
 
         <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 max-w-3xl mx-auto">
@@ -54,10 +61,14 @@ export function TrustedBySection() {
               viewport={{ once: true }}
               className="flex items-center gap-2 text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-200"
             >
-              <span className="text-blue-400 text-lg">{client.icon}</span>
-              <span className="font-heading font-semibold text-base whitespace-nowrap">
-                {client.name}
-              </span>
+              {client.logoUrl ? (
+                <Image src={client.logoUrl} alt={client.name} width={80} height={32} className="h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity" />
+              ) : (
+                <>
+                  <span className="text-blue-400 text-lg">{ICONS[i % ICONS.length]}</span>
+                  <span className="font-heading font-semibold text-base whitespace-nowrap">{client.name}</span>
+                </>
+              )}
             </motion.div>
           ))}
         </div>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="800" viewBox="0 0 700 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#080e1a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0e1f38;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e2d45;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0f1a2e;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="ambient"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <rect width="700" height="800" fill="url(#bg)"/>
+  <!-- Ambient blue -->
+  <ellipse cx="350" cy="400" rx="350" ry="250" fill="#3b82f6" opacity="0.08" filter="url(#ambient)"/>
+  <!-- Desk surface -->
+  <rect x="0" y="520" width="700" height="280" fill="url(#desk)"/>
+  <!-- Multiple laptops/screens - team collaboration -->
+  <!-- Laptop 1 (left person) -->
+  <g transform="translate(80, 370)">
+    <rect x="0" y="0" width="160" height="100" rx="8" fill="#1a2840" stroke="#2a4060" stroke-width="2"/>
+    <rect x="8" y="8" width="144" height="84" rx="4" fill="#0a1628"/>
+    <!-- Screen content -->
+    <rect x="15" y="15" width="80" height="8" rx="2" fill="#3b82f6" opacity="0.7"/>
+    <rect x="15" y="30" width="60" height="5" rx="2" fill="#4b5563" opacity="0.5"/>
+    <rect x="15" y="42" width="100" height="5" rx="2" fill="#4b5563" opacity="0.4"/>
+    <rect x="15" y="54" width="70" height="5" rx="2" fill="#4b5563" opacity="0.4"/>
+    <!-- Code lines -->
+    <rect x="15" y="66" width="50" height="4" rx="1" fill="#06b6d4" opacity="0.5"/>
+    <rect x="20" y="75" width="90" height="4" rx="1" fill="#10b981" opacity="0.4"/>
+    <rect x="0" y="100" width="160" height="12" rx="4" fill="#111d2e"/>
+  </g>
+  <!-- Laptop 2 (center) -->
+  <g transform="translate(270, 340)">
+    <rect x="0" y="0" width="180" height="110" rx="8" fill="#1e3350" stroke="#2a4a70" stroke-width="2"/>
+    <rect x="8" y="8" width="164" height="94" rx="4" fill="#0c1e38"/>
+    <rect x="15" y="15" width="100" height="10" rx="3" fill="#3b82f6" opacity="0.8"/>
+    <rect x="15" y="35" width="80" height="5" rx="2" fill="#4b5563" opacity="0.5"/>
+    <rect x="15" y="48" width="130" height="5" rx="2" fill="#4b5563" opacity="0.4"/>
+    <rect x="15" y="62" width="90" height="5" rx="2" fill="#06b6d4" opacity="0.5"/>
+    <rect x="15" y="76" width="110" height="5" rx="2" fill="#4b5563" opacity="0.3"/>
+    <rect x="0" y="110" width="180" height="12" rx="4" fill="#111d2e"/>
+  </g>
+  <!-- Laptop 3 (right) -->
+  <g transform="translate(480, 380)">
+    <rect x="0" y="0" width="150" height="95" rx="8" fill="#1a2840" stroke="#2a4060" stroke-width="2"/>
+    <rect x="8" y="8" width="134" height="79" rx="4" fill="#0a1628"/>
+    <rect x="15" y="15" width="70" height="8" rx="2" fill="#10b981" opacity="0.7"/>
+    <rect x="15" y="32" width="100" height="5" rx="2" fill="#4b5563" opacity="0.4"/>
+    <rect x="15" y="45" width="80" height="5" rx="2" fill="#06b6d4" opacity="0.5"/>
+    <rect x="15" y="58" width="110" height="5" rx="2" fill="#4b5563" opacity="0.3"/>
+    <rect x="0" y="95" width="150" height="12" rx="4" fill="#111d2e"/>
+  </g>
+  <!-- Person silhouettes sitting -->
+  <!-- Person 1 (left) -->
+  <g opacity="0.6">
+    <circle cx="160" cy="310" r="45" fill="#b08060"/>
+    <rect x="120" y="350" width="80" height="170" rx="10" fill="#1e3355"/>
+    <path d="M120 360 L145 390 L160 375 L175 390 L200 360 L200 520 L120 520 Z" fill="#15253f"/>
+  </g>
+  <!-- Person 2 (center) -->
+  <g opacity="0.7">
+    <circle cx="360" cy="280" r="50" fill="#c49070"/>
+    <rect x="315" y="325" width="90" height="195" rx="10" fill="#22385a"/>
+    <path d="M315 335 L345 368 L360 350 L375 368 L405 335 L405 520 L315 520 Z" fill="#182a48"/>
+  </g>
+  <!-- Person 3 (right) -->
+  <g opacity="0.6">
+    <circle cx="555" cy="320" r="42" fill="#a07055"/>
+    <rect x="518" y="358" width="76" height="162" rx="10" fill="#1a2e4a"/>
+    <path d="M518 368 L540 395 L555 380 L570 395 L594 368 L594 520 L518 520 Z" fill="#12203a"/>
+  </g>
+  <!-- Network connections between laptops -->
+  <line x1="240" y1="420" x2="270" y2="415" stroke="#3b82f6" stroke-width="1.5" opacity="0.3" stroke-dasharray="4,4"/>
+  <line x1="450" y1="410" x2="480" y2="415" stroke="#3b82f6" stroke-width="1.5" opacity="0.3" stroke-dasharray="4,4"/>
+  <!-- Ambient nodes -->
+  <circle cx="100" cy="100" r="5" fill="#3b82f6" opacity="0.4"/>
+  <circle cx="600" cy="150" r="4" fill="#06b6d4" opacity="0.5"/>
+  <circle cx="650" cy="300" r="6" fill="#3b82f6" opacity="0.3"/>
+</svg>

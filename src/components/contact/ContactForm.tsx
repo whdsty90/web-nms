@@ -11,14 +11,14 @@ import { Label } from '@/components/ui/label'
 import { contactFormSchema, type ContactFormData } from '@/lib/validations'
 
 const serviceOptions = [
-  { value: '', label: 'Pilih layanan...' },
+  { value: '', label: 'Select a service...' },
   { value: 'it-infrastructure', label: 'IT Infrastructure' },
   { value: 'system-admin', label: 'System Admin' },
   { value: 'cybersecurity', label: 'Cybersecurity' },
   { value: 'web-development', label: 'Web Development' },
   { value: 'cloud-administration', label: 'Cloud Administration' },
   { value: 'it-consulting', label: 'IT Consulting' },
-  { value: 'other', label: 'Lainnya' },
+  { value: 'other', label: 'Other' },
 ]
 
 export function ContactForm() {
@@ -54,7 +54,7 @@ export function ContactForm() {
       }
     } catch {
       setStatus('error')
-      setMessage('Terjadi kesalahan jaringan. Silakan coba lagi.')
+      setMessage('A network error occurred. Please try again.')
     }
   }
 
@@ -63,7 +63,7 @@ export function ContactForm() {
       <div className="text-center py-8">
         <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
         <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-          Pesan Terkirim!
+          Message Sent!
         </h3>
         <p className="text-muted-foreground mb-6">{message}</p>
         <Button
@@ -71,7 +71,7 @@ export function ContactForm() {
           variant="outline"
           className="cursor-pointer"
         >
-          Kirim Pesan Lain
+          Send Another Message
         </Button>
       </div>
     )
@@ -81,11 +81,11 @@ export function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="space-y-2">
         <Label htmlFor="name">
-          Nama Lengkap <span className="text-destructive">*</span>
+          Full Name <span className="text-destructive">*</span>
         </Label>
         <Input
           id="name"
-          placeholder="Nama Anda"
+          placeholder="Your name"
           {...register('name')}
           aria-invalid={!!errors.name}
           className="min-h-[48px]"
@@ -104,7 +104,7 @@ export function ContactForm() {
         <Input
           id="email"
           type="email"
-          placeholder="email@perusahaan.com"
+          placeholder="email@company.com"
           {...register('email')}
           aria-invalid={!!errors.email}
           className="min-h-[48px]"
@@ -117,7 +117,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="phone">Nomor Telepon</Label>
+        <Label htmlFor="phone">Phone Number</Label>
         <Input
           id="phone"
           type="tel"
@@ -135,7 +135,7 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="service">
-          Layanan <span className="text-destructive">*</span>
+          Service <span className="text-destructive">*</span>
         </Label>
         <select
           id="service"
@@ -158,11 +158,11 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="message">
-          Pesan <span className="text-destructive">*</span>
+          Message <span className="text-destructive">*</span>
         </Label>
         <Textarea
           id="message"
-          placeholder="Ceritakan kebutuhan IT Anda..."
+          placeholder="Tell us about your IT needs..."
           rows={5}
           {...register('message')}
           aria-invalid={!!errors.message}
@@ -188,12 +188,12 @@ export function ContactForm() {
         {status === 'loading' ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Mengirim...
+            Sending...
           </>
         ) : (
           <>
             <Send className="mr-2 h-4 w-4" />
-            Kirim Pesan
+            Send Message
           </>
         )}
       </Button>

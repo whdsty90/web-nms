@@ -11,6 +11,7 @@ export interface Service {
   slug: string
   title: string
   icon: LucideIcon
+  image: string
   shortDescription: string
   description: string
   features: string[]
@@ -22,9 +23,10 @@ export const services: Service[] = [
     slug: 'it-infrastructure',
     title: 'IT Infrastructure',
     icon: Server,
-    shortDescription: 'Setup jaringan, server, CCTV, dan infrastruktur IT enterprise.',
+    image: '/images/service-infrastructure.svg',
+    shortDescription: 'Network setup, server, CCTV, and enterprise IT infrastructure.',
     description:
-      'Layanan perencanaan, implementasi, dan pemeliharaan infrastruktur IT yang andal. Mulai dari setup jaringan, konfigurasi server, instalasi CCTV, hingga data center management.',
+      'Reliable IT infrastructure planning, implementation, and maintenance services. From network setup, server configuration, CCTV installation, to data center management.',
     features: [
       'Network Design & Implementation',
       'Server Setup & Configuration',
@@ -34,20 +36,21 @@ export const services: Service[] = [
       'Hardware Procurement',
     ],
     process: [
-      { step: 1, title: 'Assessment', description: 'Analisis kebutuhan infrastruktur IT existing dan target.' },
-      { step: 2, title: 'Planning', description: 'Perancangan arsitektur dan pemilihan teknologi yang tepat.' },
-      { step: 3, title: 'Implementation', description: 'Instalasi dan konfigurasi sesuai rencana yang disetujui.' },
-      { step: 4, title: 'Testing', description: 'Pengujian menyeluruh untuk memastikan semua berfungsi optimal.' },
-      { step: 5, title: 'Maintenance', description: 'Dukungan dan pemeliharaan berkelanjutan.' },
+      { step: 1, title: 'Assessment', description: 'Analyze existing IT infrastructure needs and targets.' },
+      { step: 2, title: 'Planning', description: 'Architecture design and appropriate technology selection.' },
+      { step: 3, title: 'Implementation', description: 'Installation and configuration according to the approved plan.' },
+      { step: 4, title: 'Testing', description: 'Comprehensive testing to ensure everything functions optimally.' },
+      { step: 5, title: 'Maintenance', description: 'Ongoing support and maintenance.' },
     ],
   },
   {
     slug: 'system-admin',
     title: 'System Admin',
     icon: Monitor,
-    shortDescription: 'Manajemen server, monitoring, maintenance, dan optimasi sistem.',
+    image: '/images/service-sysadmin.svg',
+    shortDescription: 'Server management, monitoring, maintenance, and system optimization.',
     description:
-      'Layanan administrasi sistem profesional untuk menjaga server dan sistem Anda berjalan optimal 24/7. Monitoring proaktif, patching, backup, dan performance tuning.',
+      'Professional system administration services to keep your servers and systems running optimally 24/7. Proactive monitoring, patching, backup, and performance tuning.',
     features: [
       'Server Monitoring 24/7',
       'Patch Management',
@@ -57,19 +60,20 @@ export const services: Service[] = [
       'System Documentation',
     ],
     process: [
-      { step: 1, title: 'Audit', description: 'Review konfigurasi dan performa sistem saat ini.' },
-      { step: 2, title: 'Optimization', description: 'Tuning dan perbaikan konfigurasi untuk performa optimal.' },
-      { step: 3, title: 'Monitoring Setup', description: 'Implementasi monitoring dan alerting system.' },
-      { step: 4, title: 'Maintenance', description: 'Jadwal maintenance rutin dan patch management.' },
+      { step: 1, title: 'Audit', description: 'Review current system configuration and performance.' },
+      { step: 2, title: 'Optimization', description: 'Tuning and configuration improvements for optimal performance.' },
+      { step: 3, title: 'Monitoring Setup', description: 'Implement monitoring and alerting system.' },
+      { step: 4, title: 'Maintenance', description: 'Scheduled routine maintenance and patch management.' },
     ],
   },
   {
     slug: 'cybersecurity',
     title: 'Cybersecurity',
     icon: ShieldCheck,
-    shortDescription: 'Audit keamanan, firewall, penetration testing, dan proteksi data.',
+    image: '/images/service-cybersecurity.svg',
+    shortDescription: 'Security audit, firewall, penetration testing, and data protection.',
     description:
-      'Layanan keamanan siber komprehensif untuk melindungi aset digital bisnis Anda. Vulnerability assessment, penetration testing, firewall management, dan incident response.',
+      'Comprehensive cybersecurity services to protect your business digital assets. Vulnerability assessment, penetration testing, firewall management, and incident response.',
     features: [
       'Vulnerability Assessment',
       'Penetration Testing',
@@ -79,20 +83,21 @@ export const services: Service[] = [
       'Compliance Audit (ISO 27001)',
     ],
     process: [
-      { step: 1, title: 'Assessment', description: 'Identifikasi kerentanan dan risiko keamanan.' },
-      { step: 2, title: 'Strategy', description: 'Penyusunan strategi keamanan yang sesuai.' },
-      { step: 3, title: 'Implementation', description: 'Penerapan solusi keamanan dan hardening.' },
-      { step: 4, title: 'Monitoring', description: 'Pemantauan ancaman secara real-time.' },
-      { step: 5, title: 'Response', description: 'Penanganan insiden dan continuous improvement.' },
+      { step: 1, title: 'Assessment', description: 'Identify vulnerabilities and security risks.' },
+      { step: 2, title: 'Strategy', description: 'Develop an appropriate security strategy.' },
+      { step: 3, title: 'Implementation', description: 'Apply security solutions and hardening.' },
+      { step: 4, title: 'Monitoring', description: 'Real-time threat monitoring.' },
+      { step: 5, title: 'Response', description: 'Incident handling and continuous improvement.' },
     ],
   },
   {
     slug: 'web-development',
     title: 'Web Development',
     icon: Code,
-    shortDescription: 'Pembuatan website, aplikasi web, dan sistem informasi custom.',
+    image: '/images/service-webdev.svg',
+    shortDescription: 'Website development, web applications, and custom information systems.',
     description:
-      'Layanan pengembangan website dan aplikasi web modern menggunakan teknologi terkini. Dari company profile hingga sistem informasi kompleks dengan UI/UX yang menarik.',
+      'Modern website and web application development services using the latest technology. From company profiles to complex information systems with engaging UI/UX.',
     features: [
       'Company Profile Website',
       'E-Commerce Platform',
@@ -102,20 +107,21 @@ export const services: Service[] = [
       'UI/UX Design',
     ],
     process: [
-      { step: 1, title: 'Discovery', description: 'Analisis kebutuhan dan riset target pengguna.' },
-      { step: 2, title: 'Design', description: 'Wireframe, mockup, dan prototype UI/UX.' },
-      { step: 3, title: 'Development', description: 'Coding dengan teknologi modern dan best practices.' },
-      { step: 4, title: 'Testing', description: 'QA testing, performance testing, dan security audit.' },
-      { step: 5, title: 'Launch', description: 'Deployment, training, dan dukungan pasca-launch.' },
+      { step: 1, title: 'Discovery', description: 'Requirements analysis and target user research.' },
+      { step: 2, title: 'Design', description: 'Wireframe, mockup, and UI/UX prototype.' },
+      { step: 3, title: 'Development', description: 'Coding with modern technologies and best practices.' },
+      { step: 4, title: 'Testing', description: 'QA testing, performance testing, and security audit.' },
+      { step: 5, title: 'Launch', description: 'Deployment, training, and post-launch support.' },
     ],
   },
   {
     slug: 'cloud-administration',
     title: 'Cloud Administration',
     icon: Cloud,
-    shortDescription: 'Migrasi cloud, manajemen AWS/GCP/Azure, dan DevOps.',
+    image: '/images/service-cloud.svg',
+    shortDescription: 'Cloud migration, AWS/GCP/Azure management, and DevOps.',
     description:
-      'Layanan manajemen dan migrasi cloud untuk AWS, Google Cloud Platform, dan Microsoft Azure. Optimasi biaya, scaling otomatis, dan DevOps pipeline.',
+      'Cloud management and migration services for AWS, Google Cloud Platform, and Microsoft Azure. Cost optimization, auto-scaling, and DevOps pipeline.',
     features: [
       'Cloud Migration',
       'Multi-Cloud Management',
@@ -125,19 +131,20 @@ export const services: Service[] = [
       'Container Orchestration (Kubernetes)',
     ],
     process: [
-      { step: 1, title: 'Assessment', description: 'Evaluasi workload dan readiness assessment.' },
-      { step: 2, title: 'Architecture', description: 'Desain arsitektur cloud yang optimal.' },
-      { step: 3, title: 'Migration', description: 'Migrasi bertahap dengan minimalisir downtime.' },
-      { step: 4, title: 'Optimization', description: 'Tuning performa dan optimasi biaya.' },
+      { step: 1, title: 'Assessment', description: 'Workload evaluation and readiness assessment.' },
+      { step: 2, title: 'Architecture', description: 'Optimal cloud architecture design.' },
+      { step: 3, title: 'Migration', description: 'Phased migration with minimized downtime.' },
+      { step: 4, title: 'Optimization', description: 'Performance tuning and cost optimization.' },
     ],
   },
   {
     slug: 'it-consulting',
     title: 'IT Consulting',
     icon: Headphones,
-    shortDescription: 'Konsultasi strategi IT, transformasi digital, dan perencanaan.',
+    image: '/images/service-consulting.svg',
+    shortDescription: 'IT strategy consulting, digital transformation, and planning.',
     description:
-      'Layanan konsultasi strategis untuk transformasi digital bisnis Anda. IT roadmap, technology stack selection, dan digital transformation planning.',
+      'Strategic consulting services for your business digital transformation. IT roadmap, technology stack selection, and digital transformation planning.',
     features: [
       'IT Strategy & Roadmap',
       'Digital Transformation',
@@ -147,10 +154,10 @@ export const services: Service[] = [
       'IT Governance',
     ],
     process: [
-      { step: 1, title: 'Discovery', description: 'Pemahaman mendalam tentang bisnis dan tantangan IT.' },
-      { step: 2, title: 'Analysis', description: 'Analisis gap antara kondisi saat ini dan target.' },
-      { step: 3, title: 'Recommendation', description: 'Penyusunan rekomendasi dan roadmap.' },
-      { step: 4, title: 'Implementation Support', description: 'Pendampingan selama implementasi.' },
+      { step: 1, title: 'Discovery', description: 'Deep understanding of your business and IT challenges.' },
+      { step: 2, title: 'Analysis', description: 'Gap analysis between current state and target.' },
+      { step: 3, title: 'Recommendation', description: 'Develop recommendations and roadmap.' },
+      { step: 4, title: 'Implementation Support', description: 'Guidance throughout implementation.' },
     ],
   },
 ]

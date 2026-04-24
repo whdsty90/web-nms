@@ -4,22 +4,32 @@ import { motion } from 'framer-motion'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { AnimatedCounter } from '@/components/shared/AnimatedCounter'
 
-const stats = [
-  { value: 10, suffix: '+', label: 'Tahun Pengalaman' },
-  { value: 200, suffix: '+', label: 'Project Selesai' },
-  { value: 50, suffix: '+', label: 'Client Puas' },
+const DEFAULT_STATS = [
+  { value: 10, suffix: '+', label: 'Years Experience' },
+  { value: 200, suffix: '+', label: 'Projects Completed' },
+  { value: 50, suffix: '+', label: 'Happy Clients' },
   { value: 99, suffix: '%', label: 'Uptime Guarantee' },
 ]
 
-export function WhyChooseUs() {
+export interface WhyChooseUsProps {
+  heading?: string
+  subtitle?: string
+  stats?: { value: number; suffix: string; label: string }[]
+}
+
+export function WhyChooseUs({
+  heading = 'The IT Partner You Need',
+  subtitle = 'Our experience and dedication guarantee the best quality service for your business.',
+  stats = DEFAULT_STATS,
+}: WhyChooseUsProps) {
   return (
     <section className="py-20 lg:py-28 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent" />
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <SectionHeading
-          eyebrow="Mengapa Kami"
-          title="Partner IT yang Anda Butuhkan"
-          subtitle="Pengalaman dan dedikasi kami menjadi jaminan kualitas layanan terbaik untuk bisnis Anda."
+          eyebrow="Why Us"
+          title={heading}
+          subtitle={subtitle}
         />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {stats.map((stat, i) => (

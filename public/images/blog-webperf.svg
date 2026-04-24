@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#060c18"/><stop offset="100%" style="stop-color:#0a1828"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <ellipse cx="400" cy="220" rx="320" ry="200" fill="#8b5cf6" opacity="0.07" filter="url(#glow)"/>
+  <!-- Speed gauge -->
+  <g transform="translate(260, 60)">
+    <path d="M140 140 A120 120 0 0 1 280 140" fill="none" stroke="#1e3a5f" stroke-width="20" stroke-linecap="round"/>
+    <path d="M140 140 A120 120 0 0 1 261 70" fill="none" stroke="#3b82f6" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="210" cy="140" r="80" fill="#0a1628" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="210" y="120" text-anchor="middle" font-family="monospace" font-size="32" font-weight="bold" fill="#3b82f6">98</text>
+    <text x="210" y="145" text-anchor="middle" font-family="monospace" font-size="11" fill="#6b7280">Performance</text>
+    <!-- Needle -->
+    <line x1="210" y1="140" x2="280" y2="75" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="210" cy="140" r="8" fill="#f59e0b"/>
+    <!-- Tick marks -->
+    <g stroke="#4b5563" stroke-width="2">
+      <line x1="140" y1="140" x2="153" y2="140"/><line x1="143" y1="113" x2="155" y2="120"/>
+      <line x1="155" y1="90" x2="164" y2="100"/><line x1="175" y1="74" x2="181" y2="86"/>
+      <line x1="210" y1="67" x2="210" y2="80"/><line x1="245" y1="74" x2="239" y2="86"/>
+      <line x1="265" y1="90" x2="256" y2="100"/><line x1="277" y1="113" x2="265" y2="120"/>
+      <line x1="280" y1="140" x2="267" y2="140"/>
+    </g>
+  </g>
+  <!-- Metrics below gauge -->
+  <g transform="translate(100, 270)">
+    <g>
+      <rect x="0" y="0" width="130" height="70" rx="8" fill="#0a1628" stroke="#10b981" stroke-width="1.5"/>
+      <text x="65" y="22" text-anchor="middle" font-family="monospace" font-size="9" fill="#6b7280">LCP</text>
+      <text x="65" y="46" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#10b981">1.2s</text>
+      <text x="65" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#10b981">Good</text>
+    </g>
+    <g transform="translate(155, 0)">
+      <rect x="0" y="0" width="130" height="70" rx="8" fill="#0a1628" stroke="#10b981" stroke-width="1.5"/>
+      <text x="65" y="22" text-anchor="middle" font-family="monospace" font-size="9" fill="#6b7280">FID</text>
+      <text x="65" y="46" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#10b981">8ms</text>
+      <text x="65" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#10b981">Good</text>
+    </g>
+    <g transform="translate(310, 0)">
+      <rect x="0" y="0" width="130" height="70" rx="8" fill="#0a1628" stroke="#10b981" stroke-width="1.5"/>
+      <text x="65" y="22" text-anchor="middle" font-family="monospace" font-size="9" fill="#6b7280">CLS</text>
+      <text x="65" y="46" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#10b981">0.02</text>
+      <text x="65" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#10b981">Good</text>
+    </g>
+    <g transform="translate(465, 0)">
+      <rect x="0" y="0" width="130" height="70" rx="8" fill="#0a1628" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="65" y="22" text-anchor="middle" font-family="monospace" font-size="9" fill="#6b7280">TTFB</text>
+      <text x="65" y="46" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#f59e0b">180ms</text>
+      <text x="65" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#f59e0b">Improve</text>
+    </g>
+  </g>
+  <g transform="translate(140, 420)">
+    <rect x="0" y="0" width="520" height="10" rx="3" fill="#1e3a5f" opacity="0.5"/>
+    <rect x="0" y="18" width="400" height="8" rx="3" fill="#1e3a5f" opacity="0.35"/>
+  </g>
+  <g transform="translate(140, 458)">
+    <rect x="0" y="0" width="90" height="28" rx="14" fill="#8b5cf6" opacity="0.15" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="45" y="18" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8b5cf6">Web Perf</text>
+    <rect x="104" y="0" width="80" height="28" rx="14" fill="#3b82f6" opacity="0.15" stroke="#3b82f6" stroke-width="1"/>
+    <text x="144" y="18" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#3b82f6">Core Vitals</text>
+  </g>
+</svg>

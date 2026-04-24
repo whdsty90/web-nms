@@ -1,11 +1,11 @@
 import { z } from 'zod'
 
 export const contactFormSchema = z.object({
-  name: z.string().min(2, 'Nama minimal 2 karakter'),
-  email: z.string().email('Email tidak valid'),
-  phone: z.string().min(10, 'Nomor telepon minimal 10 digit').optional().or(z.literal('')),
-  service: z.string().min(1, 'Pilih layanan yang diinginkan'),
-  message: z.string().min(10, 'Pesan minimal 10 karakter'),
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().min(10, 'Phone number must be at least 10 digits').optional().or(z.literal('')),
+  service: z.string().min(1, 'Please select a service'),
+  message: z.string().min(10, 'Message must be at least 10 characters'),
 })
 
 export type ContactFormData = z.infer<typeof contactFormSchema>

@@ -5,7 +5,7 @@ import { MessageCircle } from 'lucide-react'
 export function WhatsAppButton() {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER || '6281234567890'
   const message = encodeURIComponent(
-    'Halo, saya tertarik dengan layanan IT dari CV Netizen Media Solusindo.'
+    'Hello, I am interested in IT services from CV Netizen Media Solusindo.'
   )
 
   return (

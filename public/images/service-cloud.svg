@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#060e1c"/><stop offset="100%" style="stop-color:#081628"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="50"/></filter>
+    <filter id="ng"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="180" rx="350" ry="200" fill="#3b82f6" opacity="0.07" filter="url(#glow)"/>
+  <!-- Main cloud shape -->
+  <g transform="translate(220, 60)" opacity="0.9">
+    <path d="M180 120 Q180 60 240 60 Q255 20 300 25 Q340 5 355 50 Q400 48 400 90 Q400 130 365 130 L180 130 Q145 130 145 105 Q145 80 180 80 Z"
+          fill="#0d1e38" stroke="#3b82f6" stroke-width="2"/>
+    <!-- AWS/GCP/Azure logos as text badges -->
+    <rect x="60" y="90" width="55" height="22" rx="4" fill="#f59e0b" opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
+    <text x="87" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#f59e0b">AWS</text>
+    <rect x="130" y="90" width="55" height="22" rx="4" fill="#3b82f6" opacity="0.15" stroke="#3b82f6" stroke-width="1"/>
+    <text x="157" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#3b82f6">Azure</text>
+    <rect x="200" y="90" width="55" height="22" rx="4" fill="#10b981" opacity="0.15" stroke="#10b981" stroke-width="1"/>
+    <text x="227" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#10b981">GCP</text>
+    <!-- Droplets / data falling -->
+    <g fill="#3b82f6" opacity="0.5">
+      <circle cx="100" cy="150" r="4"/><circle cx="100" cy="165" r="3.5"/><circle cx="100" cy="178" r="3"/>
+      <circle cx="180" cy="145" r="4"/><circle cx="180" cy="160" r="3.5"/><circle cx="180" cy="173" r="3"/>
+      <circle cx="260" cy="150" r="4"/><circle cx="260" cy="165" r="3.5"/>
+      <circle cx="330" cy="148" r="4"/><circle cx="330" cy="163" r="3.5"/><circle cx="330" cy="176" r="3"/>
+    </g>
+  </g>
+  <!-- Mini cloud nodes below -->
+  <g transform="translate(80, 260)" opacity="0.7">
+    <path d="M50 40 Q50 15 75 15 Q80 0 95 2 Q110 -3 115 15 Q135 14 135 30 Q135 45 120 45 L50 45 Q35 45 35 33 Q35 22 50 22 Z"
+          fill="#0d1e38" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="85" y="60" text-anchor="middle" font-family="monospace" font-size="9" fill="#06b6d4">Region A</text>
+  </g>
+  <g transform="translate(320, 280)" opacity="0.7">
+    <path d="M50 40 Q50 15 75 15 Q80 0 95 2 Q110 -3 115 15 Q135 14 135 30 Q135 45 120 45 L50 45 Q35 45 35 33 Q35 22 50 22 Z"
+          fill="#0d1e38" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="85" y="60" text-anchor="middle" font-family="monospace" font-size="9" fill="#3b82f6">Region B</text>
+  </g>
+  <g transform="translate(560, 265)" opacity="0.7">
+    <path d="M50 40 Q50 15 75 15 Q80 0 95 2 Q110 -3 115 15 Q135 14 135 30 Q135 45 120 45 L50 45 Q35 45 35 33 Q35 22 50 22 Z"
+          fill="#0d1e38" stroke="#10b981" stroke-width="1.5"/>
+    <text x="85" y="60" text-anchor="middle" font-family="monospace" font-size="9" fill="#10b981">Region C</text>
+  </g>
+  <!-- Connection lines from main cloud -->
+  <line x1="310" y1="190" x2="165" y2="280" stroke="#3b82f6" stroke-width="1.5" opacity="0.25" stroke-dasharray="5,4"/>
+  <line x1="400" y1="195" x2="405" y2="300" stroke="#3b82f6" stroke-width="1.5" opacity="0.25" stroke-dasharray="5,4"/>
+  <line x1="490" y1="190" x2="645" y2="285" stroke="#3b82f6" stroke-width="1.5" opacity="0.25" stroke-dasharray="5,4"/>
+  <!-- Stats -->
+  <g transform="translate(80, 390)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#0d1e38" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="70" y="16" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280">UPTIME</text>
+    <text x="70" y="34" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#10b981">99.9%</text>
+  </g>
+  <g transform="translate(240" y="390">
+    <rect x="240" y="390" width="140" height="42" rx="6" fill="#0d1e38" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="310" y="406" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280">LATENCY</text>
+    <text x="310" y="424" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#3b82f6">12ms</text>
+  </g>
+  <g>
+    <rect x="400" y="390" width="140" height="42" rx="6" fill="#0d1e38" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="470" y="406" text-anchor="middle" font-family="monospace" font-size="8" fill="#6b7280">SCALE</text>
+    <text x="470" y="424" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#f59e0b">AUTO</text>
+  </g>
+</svg>

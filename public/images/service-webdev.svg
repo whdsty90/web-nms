@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#060c18"/><stop offset="100%" style="stop-color:#0a1828"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="200" rx="300" ry="180" fill="#8b5cf6" opacity="0.06" filter="url(#glow)"/>
+  <!-- Browser window -->
+  <g transform="translate(80, 40)">
+    <rect x="0" y="0" width="640" height="380" rx="12" fill="#0c1a2e" stroke="#1e3a5f" stroke-width="2"/>
+    <!-- Title bar -->
+    <rect x="0" y="0" width="640" height="40" rx="12" fill="#0f2040"/>
+    <rect x="0" y="28" width="640" height="12" fill="#0f2040"/>
+    <circle cx="22" cy="20" r="6" fill="#ef4444" opacity="0.7"/>
+    <circle cx="40" cy="20" r="6" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="58" cy="20" r="6" fill="#10b981" opacity="0.7"/>
+    <!-- URL bar -->
+    <rect x="80" y="10" width="460" height="20" rx="6" fill="#071220" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="300" y="24" text-anchor="middle" font-family="monospace" font-size="10" fill="#6b7280">https://nms-solutions.com</text>
+    <!-- Webpage content -->
+    <!-- Nav bar -->
+    <rect x="0" y="40" width="640" height="44" fill="#071828"/>
+    <rect x="20" y="52" width="60" height="20" rx="4" fill="#3b82f6" opacity="0.8"/>
+    <text x="50" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white">NMS</text>
+    <text x="130" y="66" font-family="sans-serif" font-size="10" fill="#9ca3af">Home</text>
+    <text x="180" y="66" font-family="sans-serif" font-size="10" fill="#9ca3af">Services</text>
+    <text x="240" y="66" font-family="sans-serif" font-size="10" fill="#9ca3af">Portfolio</text>
+    <text x="310" y="66" font-family="sans-serif" font-size="10" fill="#9ca3af">Blog</text>
+    <text x="360" y="66" font-family="sans-serif" font-size="10" fill="#9ca3af">Contact</text>
+    <rect x="560" y="52" width="60" height="20" rx="10" fill="#3b82f6" opacity="0.9"/>
+    <text x="590" y="66" text-anchor="middle" font-family="sans-serif" font-size="9" fill="white">Get Started</text>
+    <!-- Hero area -->
+    <rect x="0" y="84" width="640" height="150" fill="#060e1c"/>
+    <text x="60" y="125" font-family="sans-serif" font-size="22" font-weight="bold" fill="white">Empower Your</text>
+    <text x="60" y="152" font-family="sans-serif" font-size="22" font-weight="bold" fill="#3b82f6">Digital Presence</text>
+    <rect x="60" y="165" width="80" height="22" rx="11" fill="#3b82f6"/>
+    <text x="100" y="180" text-anchor="middle" font-family="sans-serif" font-size="9" fill="white">Learn More →</text>
+    <rect x="330" y="90" width="280" height="140" rx="8" fill="#0f1e35" stroke="#1e3a5f" stroke-width="1"/>
+    <g opacity="0.5"><rect x="345" y="105" width="250" height="8" rx="2" fill="#3b82f6"/><rect x="345" y="122" width="180" height="6" rx="2" fill="#4b5563"/><rect x="345" y="136" width="220" height="6" rx="2" fill="#4b5563"/><rect x="345" y="150" width="160" height="6" rx="2" fill="#4b5563"/></g>
+    <!-- Code editor split -->
+    <rect x="0" y="234" width="300" height="146" fill="#071220"/>
+    <text x="15" y="255" font-family="monospace" font-size="9" fill="#8b5cf6">import</text>
+    <text x="60" y="255" font-family="monospace" font-size="9" fill="#e5e7eb">React from</text>
+    <text x="130" y="255" font-family="monospace" font-size="9" fill="#10b981">'react'</text>
+    <text x="15" y="270" font-family="monospace" font-size="9" fill="#8b5cf6">function</text>
+    <text x="65" y="270" font-family="monospace" font-size="9" fill="#f59e0b">Hero</text>
+    <text x="90" y="270" font-family="monospace" font-size="9" fill="#e5e7eb">() {'{'}</text>
+    <text x="25" y="285" font-family="monospace" font-size="9" fill="#8b5cf6">return</text>
+    <text x="65" y="285" font-family="monospace" font-size="9" fill="#6b7280">{'(<div'}</text>
+    <text x="25" y="300" font-family="monospace" font-size="9" fill="#3b82f6">  className</text>
+    <text x="105" y="300" font-family="monospace" font-size="9" fill="#e5e7eb">=</text>
+    <text x="115" y="300" font-family="monospace" font-size="9" fill="#10b981">"hero"</text>
+    <text x="15" y="315" font-family="monospace" font-size="9" fill="#6b7280">{'>...</div>)'}</text>
+    <text x="15" y="330" font-family="monospace" font-size="9" fill="#e5e7eb">{'}'}</text>
+    <!-- Preview panel -->
+    <rect x="300" y="234" width="340" height="146" fill="#0a1628"/>
+    <rect x="310" y="244" width="140" height="8" rx="3" fill="#3b82f6" opacity="0.6"/>
+    <rect x="310" y="260" width="100" height="6" rx="3" fill="#4b5563" opacity="0.5"/>
+    <rect x="310" y="274" width="120" height="6" rx="3" fill="#4b5563" opacity="0.4"/>
+    <rect x="310" y="295" width="80" height="24" rx="12" fill="#3b82f6" opacity="0.7"/>
+    <rect x="470" y="244" width="150" height="100" rx="6" fill="#0f1e35" stroke="#1e3a5f" stroke-width="1"/>
+    <rect x="480" y="254" width="130" height="8" rx="2" fill="#4b5563" opacity="0.4"/>
+    <rect x="480" y="270" width="90" height="6" rx="2" fill="#4b5563" opacity="0.3"/>
+    <rect x="480" y="284" width="110" height="6" rx="2" fill="#4b5563" opacity="0.3"/>
+  </g>
+</svg>
