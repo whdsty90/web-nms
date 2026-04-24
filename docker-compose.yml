@@ -26,6 +26,7 @@ services:
       DATABASE_URI: postgresql://${POSTGRES_USER:-nms_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nms_website}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:-dev-secret-change-in-production}
       PAYLOAD_DB_PUSH: ${PAYLOAD_DB_PUSH:-true}
+      PAYLOAD_SEED_KEY: ${PAYLOAD_SEED_KEY:-nms-seed-2024}
     depends_on:
       postgres:
         condition: service_healthy
